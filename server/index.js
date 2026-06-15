@@ -11,6 +11,7 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+const TELEGRAM_DRY_RUN = isEnabled(process.env.TELEGRAM_DRY_RUN) || process.env.NODE_ENV === 'test';
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 const ROOM_LABELS = {
@@ -38,18 +39,25 @@ app.post('/api/booking', async function (req, res) {
       });
     }
 
-    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-      return res.status(500).json({
-        ok: false,
-        message: 'Telegram-бот не настроен. Проверьте TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.',
-      });
-    }
+    const message = formatBookingMessage(booking);
 
-    await sendTelegramMessage(formatBookingMessage(booking));
+    if (TELEGRAM_DRY_RUN) {
+      console.log('Telegram dry-run is enabled. Booking message was not sent.');
+      console.log(message);
+    } else {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+        return res.status(500).json({
+          ok: false,
+          message: 'Telegram-бот не настроен. Проверьте TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.',
+        });
+      }
+
+      await sendTelegramMessage(message);
+    }
 
     return res.json({
       ok: true,
-      message: 'Заявка отправлена.',
+      message: TELEGRAM_DRY_RUN ? 'Заявка принята в тестовом режиме.' : 'Заявка отправлена.',
     });
   } catch (error) {
     console.error('Booking request failed:', error);
@@ -65,11 +73,16 @@ app.get('/health', function (req, res) {
   res.json({
     ok: true,
     service: 'elgusto-landing',
+    telegramDryRun: TELEGRAM_DRY_RUN,
   });
 });
 
 app.listen(PORT, function () {
   console.log(`ElGusto server is running on http://localhost:${PORT}`);
+
+  if (TELEGRAM_DRY_RUN) {
+    console.log('Telegram dry-run mode is enabled. Booking requests will not be sent to Telegram.');
+  }
 });
 
 function normalizeBooking(payload) {
@@ -185,4 +198,8 @@ function formatDate(isoDate) {
     timeStyle: 'short',
     timeZone: 'Europe/Moscow',
   }).format(new Date(isoDate));
+}
+
+function isEnabled(value) {
+  return ['1', 'true', 'yes', 'on'].includes(String(value || '').trim().toLowerCase());
 }
