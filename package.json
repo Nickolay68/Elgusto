@@ -1,0 +1,26 @@
+{
+  "name": "elgusto-landing",
+  "version": "1.0.0",
+  "description": "Лендинг базы отдыха ElGusto с отправкой заявок в Telegram.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "landing",
+    "telegram-bot",
+    "booking",
+    "elgusto"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
