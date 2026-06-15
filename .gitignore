@@ -18,3 +18,7 @@ Thumbs.db
 .idea/
 
 .aider*
+!.aider/
+.aider/*
+!.aider/skills/
+!.aider/skills/**
