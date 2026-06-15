@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ElGusto — база отдыха в горах Архыза, Кавказ. Баня, бассейн, прогулки. Уютные деревянные домики в окружении сосново-букового леса." />
+  <meta name="theme-color" content="#2a1810" />
+  <title>ElGusto — отдых в горах Архыза</title>
+
+  <!-- Шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Стили -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Фавикон -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232a1810'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Georgia' font-size='56' fill='%23e8a85c' font-style='italic'%3EE%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ========== ШАПКА ========== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#hero" class="header__logo">El<span class="header__logo-accent">Gusto</span></a>
+
+      <nav class="nav" id="nav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li><a href="#about" class="nav__link">О нас</a></li>
+          <li><a href="#rooms" class="nav__link">Номера</a></li>
+          <li><a href="#services" class="nav__link">Услуги</a></li>
+          <li><a href="#summer" class="nav__link">Лето</a></li>
+          <li><a href="#winter" class="nav__link">Зима</a></li>
+          <li><a href="#contacts" class="nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+78001234567" class="header__phone" aria-label="Позвонить">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>+7 (800) 123-45-67</span>
+      </a>
+
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+      <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero/hero.jpg">
+        <source src="assets/videos/hero/video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content container">
+        <p class="hero__eyebrow">База отдыха · Архыз, Кавказ</p>
+        <h1 class="hero__title">ElGusto</h1>
+        <p class="hero__subtitle">
+          Место, где время замедляет шаг. Деревянные домики, баня на дровах, тёплый бассейн и горные тропы — в самом сердце Кавказа.
+        </p>
+        <div class="hero__actions">
+          <a href="#contacts" class="btn btn--primary">Забронировать</a>
+          <a href="#about" class="btn btn--ghost">Узнать больше</a>
+        </div>
+        <a href="#about" class="hero__scroll" aria-label="Прокрутить вниз">
+          <span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== О НАС ========== -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="section__eyebrow">Добро пожаловать</p>
+          <h2 class="section__title">Отдых в горах,<br />который чувствуешь</h2>
+          <p class="about__lead">
+            ElGusto — это уютная база отдыха в самом сердце Кавказа, в окружении сосново-букового леса у подножия гор Архыза.
+          </p>
+          <p class="about__body">
+            Здесь нет шумных вечеринок и толп туристов. Только тишина, запах дерева, горячий пар русской бани и звёзды над горами. Летом — солнце и зелень, зимой — снег, тишина и горячий чай после бани. Мы создали место, куда хочется возвращаться.
+          </p>
+
+          <ul class="about__features">
+            <li class="about__feature">
+              <span class="about__feature-icon">🌲</span>
+              <div>
+                <h3>Уединение</h3>
+                <p>Вдали от проезжей части, в окружении леса</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-icon">♨️</span>
+              <div>
+                <h3>Термальный отдых</h3>
+                <p>Баня на дровах, чан, бассейн с подогревом</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-icon">🏔️</span>
+              <div>
+                <h3>Горы рядом</h3>
+                <p>Пешие маршруты по экотропам Архыза</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about__gallery">
+          <img src="assets/images/hero/hero-winter.png" alt="Зимний закат над базой" class="about__img about__img--1" />
+          <img src="assets/images/bath/chan.png" alt="Горячий чан под открытым небом" class="about__img about__img--2" />
+          <img src="assets/images/winter/05.jpg" alt="Деревянные домики в снегу" class="about__img about__img--3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== НОМЕРА ========== -->
+    <section class="section rooms" id="rooms">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Проживание</p>
+          <h2 class="section__title">Номера и домики</h2>
+          <p class="section__lead">
+            Тёплые деревянные домики с панорамными окнами, видом на лес и всем необходимым для комфортного отдыха.
+          </p>
+        </div>
+
+        <div class="rooms__grid">
+          <a href="assets/images/rooms/01.jpg" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/01.jpg" alt="Стандарт" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Стандарт</h3>
+              <p>Уютный номер для двоих с видом на лес</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/02.png" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/02.png" alt="Комфорт" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Комфорт</h3>
+              <p>Просторный номер с террасой и панорамным окном</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/03.png" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/03.png" alt="Семейный" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Семейный</h3>
+              <p>Двухкомнатный домик для семьи или компании</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/04.png" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/04.png" alt="Делюкс" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Делюкс</h3>
+              <p>Домик с собственным чаном и камином</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/05.png" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/05.png" alt="Лофт" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Лофт</h3>
+              <p>Двухэтажный домик с баней на дровах</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== УСЛУГИ ========== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Что мы предлагаем</p>
+          <h2 class="section__title">Услуги и впечатления</h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v6" />
+                <path d="M5 8h14a2 2 0 0 1 2 2v2a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2Z" />
+                <path d="M7 18v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2" />
+                <path d="M9 22h6" />
+              </svg>
+            </div>
+            <h3>Баня на дровах</h3>
+            <p>
+              Русская парная с вениками, кадушка с ледяной водой, купель под открытым небом и чай на горных травах после парения.
+            </p>
+            <a href="#summer" class="service-card__link">Подробнее →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h20" />
+                <path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" />
+                <path d="M3 12v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+                <path d="M7 16v2" />
+                <path d="M17 16v2" />
+              </svg>
+            </div>
+            <h3>Бассейн с подогревом</h3>
+            <p>
+              Открытый бассейн с подогревом. Летом — для купания, зимой — для контрастного окунания после бани под звёздами.
+            </p>
+            <a href="#summer" class="service-card__link">Подробнее →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 20 6-6 4 4 8-8" />
+                <path d="M14 10h7v7" />
+              </svg>
+            </div>
+            <h3>Горные прогулки</h3>
+            <p>
+              Пешие маршруты по экотропам Архыза: озёра, водопады, панорамные вершины. Подберём маршрут под ваш уровень.
+            </p>
+            <a href="#summer" class="service-card__link">Подробнее →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЛЕТО ========== -->
+    <section class="season season--summer" id="summer">
+      <div class="season__hero">
+        <div class="season__hero-media">
+          <img src="assets/images/summer/02.jpg" alt="Лето в горах Архыза" class="season__hero-img" />
+          <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/summer/02.jpg">
+            <source src="assets/videos/summer/leto.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="season__hero-content container">
+          <p class="season__eyebrow">Сезон · Июнь — Сентябрь</p>
+          <h2 class="season__title">Лето в горах</h2>
+          <p class="season__lead">
+            Солнце, зелень сосново-букового леса, тёплые вечера у бассейна и горные тропы под облаками.
+          </p>
+        </div>
+      </div>
+
+      <div class="container season__content">
+        <div class="season__text">
+          <p>
+            Летний Архыз — это россыпь озёр, шумные горные ручьи, ягоды в лесу и закаты, от которых замираешь. Утром — прогулка по экотропе, днём — купание в бассейне, вечером — ужин на террасе и баня с вениками.
+          </p>
+        </div>
+
+        <div class="gallery" data-lightbox-group="summer">
+          <a href="assets/images/summer/01.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/01.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/03.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/03.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/04.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/04.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/05.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/05.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/01.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/01.jpg" alt="Лето" loading="lazy" />
+          </a>
+        </div>
+
+        <div class="videos">
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/summer/03.jpg">
+              <source src="assets/videos/summer/leto1.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Прогулка по лесной тропе</p>
+          </div>
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/summer/05.jpg">
+              <source src="assets/videos/summer/pool.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Бассейн в летний полдень</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЗИМА ========== -->
+    <section class="season season--winter" id="winter">
+      <div class="season__hero">
+        <div class="season__hero-media">
+          <img src="assets/images/winter/01.png" alt="Зима в горах Архыза" class="season__hero-img" />
+          <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/winter/01.png">
+            <source src="assets/videos/winter/img-0875.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="season__hero-content container">
+          <p class="season__eyebrow">Сезон · Декабрь — Март</p>
+          <h2 class="season__title">Зима в горах</h2>
+          <p class="season__lead">
+            Заснеженный лес, тишина, горячая баня, купель под звёздами и тёплый чай на горных травах.
+          </p>
+        </div>
+      </div>
+
+      <div class="container season__content">
+        <div class="season__text">
+          <p>
+            Зимний Архыз — это снег, который скрипит под ногами, дым из трубы деревянного домика и ощущение полной уединённости. Прогрейтесь в бане, нырните в купель, любуйтесь звёздами над горами.
+          </p>
+        </div>
+
+        <div class="gallery" data-lightbox-group="winter">
+          <a href="assets/images/winter/02.png" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/02.png" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/03.png" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/03.png" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/04.jpg" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/04.jpg" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/05.jpg" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/05.jpg" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/02.png" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/02.png" alt="Зима" loading="lazy" />
+          </a>
+        </div>
+
+        <div class="videos">
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/winter/02.png">
+              <source src="assets/videos/winter/img-0881.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Утро в зимнем лесу</p>
+          </div>
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/winter/04.jpg">
+              <source src="assets/videos/winter/img-0915.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Вечер у камина</p>
+          </div>
+        </div>
+
+        <!-- Банный блок -->
+        <div class="bath-block">
+          <img src="assets/images/bath/chan.png" alt="Горячий чан" class="bath-block__img" />
+          <div class="bath-block__text">
+            <h3>Горячий чан под открытым небом</h3>
+            <p>
+              Деревянный чан с горячей водой на свежем воздухе — зимой среди снега, летом среди зелени. Идеальное сочетание после бани или перед сном.
+            </p>
+            <a href="#contacts" class="btn btn--primary">Забронировать</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== КОНТАКТЫ ========== -->
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__grid">
+        <div class="contacts__text">
+          <p class="section__eyebrow">Свяжитесь с нами</p>
+          <h2 class="section__title">Готовы забронировать?</h2>
+          <p class="section__lead">
+            Позвоните нам — подберём удобные даты, домик и программу отдыха. Или приезжайте сразу: у нас всегда найдётся место у огня.
+          </p>
+
+          <ul class="contacts__list">
+            <li class="contacts__item">
+              <span class="contacts__icon">📞</span>
+              <div>
+                <p class="contacts__label">Телефон</p>
+                <a href="tel:+78001234567" class="contacts__value">+7 (800) 123-45-67</a>
+              </div>
+            </li>
+            <li class="contacts__item">
+              <span class="contacts__icon">📍</span>
+              <div>
+                <p class="contacts__label">Адрес</p>
+                <p class="contacts__value">Архыз, Карачаево-Черкесия, Кавказ</p>
+              </div>
+            </li>
+            <li class="contacts__item">
+              <span class="contacts__icon">🕐</span>
+              <div>
+                <p class="contacts__label">Заезд / Выезд</p>
+                <p class="contacts__value">с 14:00 / до 12:00</p>
+              </div>
+            </li>
+          </ul>
+
+          <a href="tel:+78001234567" class="btn btn--primary btn--lg">Позвонить</a>
+        </div>
+
+        <div class="contacts__form reveal">
+          <p class="contacts__form-eyebrow">Или оставьте заявку</p>
+          <p class="contacts__form-lead">Подберём домик и подтвердим бронь в течение 30 минут.</p>
+
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="bookingRoom">Тип домика</label>
+              <select class="booking-form__input booking-form__select" id="bookingRoom" name="room" required aria-required="true">
+                <option value="" disabled selected>Выберите вариант</option>
+                <option value="standard">Стандарт</option>
+                <option value="comfort">Комфорт</option>
+                <option value="family">Семейный</option>
+                <option value="deluxe">Делюкс</option>
+                <option value="loft">Лофт</option>
+              </select>
+              <p class="booking-form__error" data-error-for="room" hidden>Выберите тип домика</p>
+            </div>
+
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="bookingBudget">Бюджет, ₽/сутки</label>
+              <input class="booking-form__input" id="bookingBudget" name="budget" type="text" placeholder="например, от 5 000 до 8 000" autocomplete="off" />
+            </div>
+
+            <div class="booking-form__field">
+              <label class="booking-form__label" for="bookingPhone">Телефон <span aria-hidden="true">*</span></label>
+              <input class="booking-form__input" id="bookingPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required aria-required="true" inputmode="tel" />
+              <p class="booking-form__error" data-error-for="phone" hidden>Введите номер в формате +7 (XXX) XXX-XX-XX</p>
+            </div>
+
+            <button type="submit" class="btn btn--primary booking-form__submit">Забронировать</button>
+            <p class="booking-form__note">* Нажимая кнопку, вы соглашаетесь, что мы перезвоним вам для подтверждения брони.</p>
+          </form>
+
+          <div class="booking-form__success" id="bookingSuccess" role="status" aria-live="polite" hidden>
+            <span class="booking-form__success-icon" aria-hidden="true">✓</span>
+            <h3>Спасибо!</h3>
+            <p>Мы перезвоним в течение 30 минут и подтвердим бронь.</p>
+          </div>
+        </div>
+
+        <div class="contacts__map">
+          <div class="contacts__map-card">
+            <p class="contacts__map-eyebrow">Как добраться</p>
+            <p class="contacts__map-body">
+              Из Минеральных Вод — около 3 часов на машине по живописной дороге через перевал. Из Черкесска — 2 часа. Зимой рекомендуем полный привод.
+            </p>
+            <p class="contacts__map-eyebrow" style="margin-top: 1.5rem;">Координаты</p>
+            <p class="contacts__map-body">43.6654° N, 41.4537° E</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== ПОДВАЛ ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="footer__logo">El<span class="footer__logo-accent">Gusto</span></a>
+      <p class="footer__tagline">Отдых в горах Архыза · Баня · Бассейн · Прогулки</p>
+      <p class="footer__copy">© 2026 ElGusto. Архыз, Кавказ.</p>
+    </div>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Предыдущее">‹</button>
+    <img class="lightbox__img" id="lightboxImg" alt="" />
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Следующее">›</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
