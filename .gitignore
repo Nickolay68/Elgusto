@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+assets/
+*.log
+*.cache
+*.history
+*.png
+*.jpg
+*.zip
+*.log
+.git/
+.aider*
+.env
+.env
+.env
+.env
