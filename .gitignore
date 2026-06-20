@@ -22,3 +22,5 @@ Thumbs.db
 .aider/*
 !.aider/skills/
 !.aider/skills/**
+.aider*
+.env

@@ -3,15 +3,28 @@
 const path = require('path');
 const express = require('express');
 const dotenv = require('dotenv');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const cors = require('cors');
+const pino = require('pino');
 
 dotenv.config();
 
 const app = express();
+const logger = pino();
+const { handleUpdate } = require('./bot');
 
 const PORT = Number(process.env.PORT) || 3000;
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const TELEGRAM_DRY_RUN = isEnabled(process.env.TELEGRAM_DRY_RUN) || process.env.NODE_ENV === 'test';
+// Hard-sanitize token (remove BOM, spaces, newlines)
+const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '')
+  .replace(/\uFEFF/g, '')
+  .replace(/[\r\n]/g, '')
+  .trim();
+
+const TELEGRAM_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '').trim();
+
+// Force disable dry-run during debugging
+const TELEGRAM_DRY_RUN = false;
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 const ROOM_LABELS = {
@@ -22,8 +35,25 @@ const ROOM_LABELS = {
   loft: 'Лофт',
 };
 
+// Skip fail-fast during debugging; we'll log issues instead
+if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+  console.warn('Telegram env may be incomplete:', {
+    hasToken: Boolean(TELEGRAM_BOT_TOKEN),
+    hasChatId: Boolean(TELEGRAM_CHAT_ID),
+  });
+}
+
 app.use(express.json({ limit: '30kb' }));
 app.use(express.urlencoded({ extended: false }));
+app.use(helmet());
+app.use(cors());
+
+// Rate limiting for API
+app.use('/api/', rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+}));
+
 app.use(express.static(PROJECT_ROOT));
 
 app.post('/api/booking', async function (req, res) {
@@ -39,11 +69,16 @@ app.post('/api/booking', async function (req, res) {
       });
     }
 
+    // Deduplication
+    if (isDuplicate(booking.phone)) {
+      return res.json({ ok: true, message: 'Заявка уже отправлена' });
+    }
+
     const message = formatBookingMessage(booking);
 
     if (TELEGRAM_DRY_RUN) {
-      console.log('Telegram dry-run is enabled. Booking message was not sent.');
-      console.log(message);
+      logger.info('Telegram dry-run enabled');
+      logger.info(message);
     } else {
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
         return res.status(500).json({
@@ -52,7 +87,7 @@ app.post('/api/booking', async function (req, res) {
         });
       }
 
-      await sendTelegramMessage(message);
+      await sendTelegramMessageWithRetry(message);
     }
 
     return res.json({
@@ -60,7 +95,7 @@ app.post('/api/booking', async function (req, res) {
       message: TELEGRAM_DRY_RUN ? 'Заявка принята в тестовом режиме.' : 'Заявка отправлена.',
     });
   } catch (error) {
-    console.error('Booking request failed:', error);
+    logger.error({ err: error }, 'Booking request failed');
 
     return res.status(500).json({
       ok: false,
@@ -74,15 +109,36 @@ app.get('/health', function (req, res) {
     ok: true,
     service: 'elgusto-landing',
     telegramDryRun: TELEGRAM_DRY_RUN,
+    uptime: process.uptime(),
   });
 });
 
+// Telegram webhook
+app.post('/telegram-webhook', async (req, res) => {
+  try {
+    await handleUpdate(req.body);
+    res.sendStatus(200);
+  } catch (e) {
+    logger.error({ err: e }, 'Telegram webhook error');
+    res.sendStatus(500);
+  }
+});
+
 app.listen(PORT, function () {
-  console.log(`ElGusto server is running on http://localhost:${PORT}`);
+  logger.info(`ElGusto server is running on http://localhost:${PORT}`);
 
   if (TELEGRAM_DRY_RUN) {
-    console.log('Telegram dry-run mode is enabled. Booking requests will not be sent to Telegram.');
+    logger.info('Telegram dry-run mode enabled');
   }
+
+  // Start Telegram polling (dev-friendly, no webhook needed)
+  // Always start polling in dev to avoid env issues
+  startTelegramPolling();
+});
+
+process.on('SIGTERM', () => {
+  logger.info('Shutting down...');
+  process.exit(0);
 });
 
 function normalizeBooking(payload) {
@@ -114,6 +170,12 @@ function validateBooking(booking) {
     });
   }
 
+  if (booking.phone.length > 20) {
+    errors.push({ field: 'phone', message: 'Слишком длинный номер.' });
+  }
+
+  // budget removed
+
   return errors;
 }
 
@@ -137,14 +199,12 @@ function isValidPhone(phone) {
 
 function formatBookingMessage(booking) {
   const roomLabel = ROOM_LABELS[booking.room] || booking.room;
-  const budget = booking.budget || 'Не указан';
   const page = booking.page || 'Не указана';
 
   return [
     '<b>Новая заявка на бронирование ElGusto</b>',
     '',
     `<b>Домик:</b> ${escapeHtml(roomLabel)}`,
-    `<b>Бюджет:</b> ${escapeHtml(budget)}`,
     `<b>Телефон:</b> ${escapeHtml(booking.phone)}`,
     `<b>Страница:</b> ${escapeHtml(page)}`,
     '',
@@ -183,6 +243,30 @@ async function sendTelegramMessage(text) {
   return data;
 }
 
+async function sendTelegramMessageWithRetry(text, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await sendTelegramMessage(text);
+    } catch (e) {
+      if (i === retries - 1) throw e;
+      await new Promise(r => setTimeout(r, 1000 * (i + 1)));
+    }
+  }
+}
+
+// Simple in-memory deduplication
+const recentPhones = new Map();
+
+function isDuplicate(phone) {
+  const now = Date.now();
+  const last = recentPhones.get(phone);
+
+  if (last && now - last < 60_000) return true;
+
+  recentPhones.set(phone, now);
+  return false;
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -202,4 +286,38 @@ function formatDate(isoDate) {
 
 function isEnabled(value) {
   return ['1', 'true', 'yes', 'on'].includes(String(value || '').trim().toLowerCase());
+}
+
+// --- Telegram polling ---
+let tgOffset = 0;
+
+function startTelegramPolling() {
+  logger.info('Starting Telegram polling...');
+
+  setInterval(async () => {
+    try {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=${tgOffset}&timeout=30`;
+
+      // Debug once to verify URL correctness
+      if (tgOffset === 0) {
+        console.log('TELEGRAM URL:', url);
+      }
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (!data.ok) {
+        logger.error({ data }, 'Telegram getUpdates error');
+        return;
+      }
+
+      for (const update of data.result) {
+        console.log('NEW UPDATE:', update);
+        tgOffset = update.update_id + 1;
+        await handleUpdate(update);
+      }
+    } catch (e) {
+      logger.error({ err: e }, 'Polling error');
+    }
+  }, 1000);
 }

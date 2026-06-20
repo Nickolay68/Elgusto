@@ -407,19 +407,15 @@
               <label class="booking-form__label" for="bookingRoom">Тип домика</label>
               <select class="booking-form__input booking-form__select" id="bookingRoom" name="room" required aria-required="true">
                 <option value="" disabled selected>Выберите вариант</option>
-                <option value="standard">Стандарт</option>
-                <option value="comfort">Комфорт</option>
-                <option value="family">Семейный</option>
-                <option value="deluxe">Делюкс</option>
-                <option value="loft">Лофт</option>
+                <option value="standard">Стандарт — 6000 ₽</option>
+                <option value="aframe">Афрейм — 15000 ₽</option>
+                <option value="barnhouse">Барнхаус — 13000 ₽</option>
+                <option value="baus">Баус — 13000 ₽</option>
               </select>
               <p class="booking-form__error" data-error-for="room" hidden>Выберите тип домика</p>
             </div>
 
-            <div class="booking-form__field">
-              <label class="booking-form__label" for="bookingBudget">Бюджет, ₽/сутки</label>
-              <input class="booking-form__input" id="bookingBudget" name="budget" type="text" placeholder="например, от 5 000 до 8 000" autocomplete="off" />
-            </div>
+            
 
             <div class="booking-form__field">
               <label class="booking-form__label" for="bookingPhone">Телефон <span aria-hidden="true">*</span></label>
@@ -444,8 +440,39 @@
             <p class="contacts__map-body">
               Из Минеральных Вод — около 3 часов на машине по живописной дороге через перевал. Из Черкесска — 2 часа. Зимой рекомендуем полный привод.
             </p>
-            <p class="contacts__map-eyebrow" style="margin-top: 1.5rem;">Координаты</p>
+            <p class="contacts__map-eyebrow contacts__map-eyebrow--spaced">Координаты</p>
             <p class="contacts__map-body">43.6654° N, 41.4537° E</p>
+          </div>
+
+          <div class="contacts__route-media">
+            <figure class="contacts__route-item">
+              <p class="contacts__map-eyebrow">Схема проезда</p>
+              <a href="assets/images/contacts/route-map.png" data-lightbox="route" class="contacts__route-link">
+                <img
+                  class="contacts__route-map"
+                  src="assets/images/contacts/route-map.png"
+                  alt="Схема проезда к ElGusto: поворот с ул. Ленина на ул. Лесную и далее к базе отдыха"
+                  loading="lazy"
+                  width="1200"
+                  height="675"
+                />
+              </a>
+              <figcaption class="contacts__route-caption">Красными стрелками отмечен маршрут от ул. Ленина</figcaption>
+            </figure>
+
+            <figure class="contacts__route-item">
+              <p class="contacts__map-eyebrow">Видео-маршрут</p>
+              <video
+                class="contacts__route-video"
+                controls
+                preload="metadata"
+                playsinline
+                poster="assets/images/contacts/route-map.png"
+              >
+                <source src="assets/videos/contacts/route-to-elgusto.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="contacts__route-caption">Путь к ElGusto от главной дороги</figcaption>
+            </figure>
           </div>
         </div>
       </div>
