@@ -227,26 +227,19 @@ ul {
 .header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 2rem;
-}
-
-.header__logo {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--color-cream-100);
-  letter-spacing: 0.01em;
-}
-
-.header__logo-accent {
-  color: var(--color-sunset-500);
-  font-style: italic;
+  position: relative;
 }
 
 .nav__list {
   display: flex;
   gap: 2.2rem;
+  justify-content: center;
+}
+
+.nav--centered {
+  flex: 1;
 }
 
 .nav__link {
@@ -276,24 +269,6 @@ ul {
   width: 100%;
 }
 
-.header__phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--color-wood-900);
-  background: var(--color-sunset-500);
-  border-radius: var(--radius-sm);
-  transition: all var(--transition);
-}
-
-.header__phone:hover {
-  background: var(--color-sunset-400);
-  transform: translateY(-1px);
-}
-
 /* Бургер */
 .burger {
   display: none;
@@ -301,6 +276,10 @@ ul {
   gap: 5px;
   padding: 0.5rem;
   z-index: 110;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .burger span {
@@ -1014,7 +993,9 @@ a.contacts__value:hover {
 
 .contacts__route-media {
   display: grid;
+  grid-template-columns: auto 1fr;
   gap: 1.5rem;
+  align-items: start;
   margin-top: 1.5rem;
 }
 
@@ -1179,6 +1160,135 @@ a.contacts__value:hover {
   transform: translateY(-50%) scale(1.1);
 }
 
+/* ===== Почему отдых в горах ===== */
+.benefits {
+  background: var(--color-cream-100);
+}
+
+.benefits__layout {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.benefits__intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0 1rem;
+}
+
+.benefits__lead {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--color-wood-800);
+  margin: 0;
+}
+
+.benefit {
+  background: var(--color-cream-50);
+  border-left: 3px solid var(--color-sunset-500);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.benefit:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.benefit--highlight {
+  background: linear-gradient(
+    135deg,
+    var(--color-wood-800) 0%,
+    var(--color-wood-700) 100%
+  );
+  color: var(--color-cream-100);
+  border-left: 3px solid var(--color-sunset-500);
+}
+
+.benefit--highlight .benefit__title {
+  color: var(--color-sunset-400);
+}
+
+.benefit--highlight .benefit__text {
+  color: var(--color-text-muted);
+}
+
+.benefit__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  color: var(--color-wood-800);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+.benefit__text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-muted-dark);
+  margin-bottom: 1rem;
+}
+
+.benefit__text:last-child {
+  margin-bottom: 0;
+}
+
+.benefit__list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.benefit__list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-muted-dark);
+}
+
+.benefit__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-sunset-500);
+  box-shadow: 0 0 0 3px rgba(232, 168, 92, 0.18);
+}
+
+.benefits__conclusion {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-cream-100);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 241, 234, 0.12);
+}
+
+.benefits__conclusion strong {
+  font-weight: 500;
+  color: var(--color-sunset-400);
+}
+
+.benefits__cta {
+  margin-top: 2rem;
+  text-align: center;
+}
+
 /* ===== Адаптив ===== */
 @media (max-width: 1024px) {
   .section {
@@ -1207,9 +1317,17 @@ a.contacts__value:hover {
     max-width: 100%;
   }
 
+  .contacts__route-media {
+    grid-template-columns: 1fr;
+  }
+
   .bath-block {
     grid-template-columns: 1fr;
     padding: 2rem;
+  }
+
+  .benefit {
+    padding: 1.75rem 2rem;
   }
 }
 
@@ -1247,18 +1365,6 @@ a.contacts__value:hover {
 
   .burger {
     display: flex;
-  }
-
-  .header__phone span {
-    display: none;
-  }
-
-  .header__phone {
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border-radius: 50%;
-    justify-content: center;
   }
 
   .hero__title {
@@ -1334,5 +1440,14 @@ a.contacts__value:hover {
 
   .bath-block {
     padding: 1.5rem;
+  }
+
+  .benefit {
+    padding: 1.5rem 1.25rem;
+    border-left-width: 2px;
+  }
+
+  .benefits__lead {
+    font-size: 1.05rem;
   }
 }

@@ -26,9 +26,7 @@
   <!-- ========== ШАПКА ========== -->
   <header class="header" id="header">
     <div class="header__inner container">
-      <a href="#hero" class="header__logo">El<span class="header__logo-accent">Gusto</span></a>
-
-      <nav class="nav" id="nav" aria-label="Главное меню">
+      <nav class="nav nav--centered" id="nav" aria-label="Главное меню">
         <ul class="nav__list">
           <li><a href="#about" class="nav__link">О нас</a></li>
           <li><a href="#rooms" class="nav__link">Номера</a></li>
@@ -38,13 +36,6 @@
           <li><a href="#contacts" class="nav__link">Контакты</a></li>
         </ul>
       </nav>
-
-      <a href="tel:+79969866622" class="header__phone" aria-label="Позвонить">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-        </svg>
-        <span>+7 (996) 986-66-22</span>
-      </a>
 
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
         <span></span>
@@ -70,7 +61,6 @@
           Место, где время замедляет шаг. Деревянные домики, баня на дровах, тёплый бассейн и горные тропы — в самом сердце Кавказа.
         </p>
         <div class="hero__actions">
-          <a href="#contacts" class="btn btn--primary">Забронировать</a>
           <a href="#about" class="btn btn--ghost">Узнать больше</a>
         </div>
         <a href="#about" class="hero__scroll" aria-label="Прокрутить вниз">
@@ -104,7 +94,7 @@
               <span class="about__feature-icon">♨️</span>
               <div>
                 <h3>Термальный отдых</h3>
-                <p>Баня на дровах, чан, бассейн с подогревом</p>
+                <p>Баня на дровах, чан, бассейн с подогревом, купели, СПА зона.</p>
               </div>
             </li>
             <li class="about__feature">
@@ -277,16 +267,16 @@
 
         <div class="videos">
           <div class="video-block">
-            <video controls preload="metadata" poster="assets/images/summer/03.jpg">
+            <video controls preload="metadata" poster="assets/images/summer/06.jpg">
               <source src="assets/videos/summer/leto1.mp4" type="video/mp4" />
             </video>
             <p class="video-block__caption">блаженство в горной воде</p>
           </div>
           <div class="video-block">
-            <video controls preload="metadata" poster="assets/images/summer/05.jpg">
-              <source src="assets/videos/summer/pool.mp4" type="video/mp4" />
+            <video controls preload="metadata" poster="assets/images/winter/04.jpg">
+              <source src="assets/videos/winter/img-0915.mp4" type="video/mp4" />
             </video>
-            <p class="video-block__caption">Бассейн в летний полдень</p>
+            <p class="video-block__caption">Закаляйся, если хочешь быть здоровым!</p>
           </div>
         </div>
       </div>
@@ -340,10 +330,10 @@
             <p class="video-block__caption">Утро в зимнем лесу</p>
           </div>
           <div class="video-block">
-            <video controls preload="metadata" poster="assets/images/winter/04.jpg">
-              <source src="assets/videos/winter/img-0915.mp4" type="video/mp4" />
+            <video controls preload="metadata" poster="assets/images/winter/06.jpg">
+              <source src="assets/videos/summer/pool.mp4" type="video/mp4" />
             </video>
-            <p class="video-block__caption">Вечер у камина</p>
+            <p class="video-block__caption">Закаляйся, если хочешь быть здоровым!</p>
           </div>
         </div>
 
@@ -355,7 +345,7 @@
             <p>
               Деревянный чан с горячей водой на свежем воздухе — зимой среди снега, летом среди зелени. Идеальное сочетание после бани или перед сном.
             </p>
-            <a href="#contacts" class="btn btn--primary">Забронировать</a>
+            <a href="https://t.me/elgustoarkhyz" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Забронировать</a>
           </div>
         </div>
       </div>
@@ -368,7 +358,7 @@
           <p class="section__eyebrow">Свяжитесь с нами</p>
           <h2 class="section__title">Готовы забронировать?</h2>
           <p class="section__lead">
-            Позвоните нам — подберём удобные даты, домик и программу отдыха. Или приезжайте сразу: у нас всегда найдётся место у огня.
+            Позвоните нам — подберём удобные даты, домик и программу отдыха. У нас всегда найдётся для Вас уютное место.
           </p>
 
           <ul class="contacts__list">
@@ -395,85 +385,172 @@
             </li>
           </ul>
 
-          <a href="tel:+79969866622" class="btn btn--primary btn--lg">Позвонить</a>
+          <a href="https://t.me/elgustoarkhyz" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg">Забронировать</a>
         </div>
 
         <div class="contacts__form reveal">
-          <p class="contacts__form-eyebrow">Или оставьте заявку</p>
-          <p class="contacts__form-lead">Подберём домик и подтвердим бронь в течение 30 минут.</p>
-
-          <form class="booking-form" id="bookingForm" novalidate>
-            <div class="booking-form__field">
-              <label class="booking-form__label" for="bookingRoom">Тип домика</label>
-              <select class="booking-form__input booking-form__select" id="bookingRoom" name="room" required aria-required="true">
-                <option value="" disabled selected>Выберите вариант</option>
-                <option value="standard">Стандарт — 6000 ₽</option>
-                <option value="aframe">Афрейм — 15000 ₽</option>
-                <option value="barnhouse">Барнхаус — 13000 ₽</option>
-                <option value="baus">Баус — 13000 ₽</option>
-              </select>
-              <p class="booking-form__error" data-error-for="room" hidden>Выберите тип домика</p>
+          <div class="contacts__map">
+            <div class="contacts__map-card">
+              <p class="contacts__map-eyebrow">Как добраться</p>
+              <p class="contacts__map-body">
+                Из Минеральных Вод — около 3 часов на машине по живописной дороге через перевал. Из Черкесска — 2 часа. Зимой рекомендуем полный привод.
+              </p>
+              <p class="contacts__map-eyebrow contacts__map-eyebrow--spaced">Координаты</p>
+              <p class="contacts__map-body">43.6654° N, 41.4537° E</p>
             </div>
 
-            
+            <div class="contacts__route-media">
+              <figure class="contacts__route-item">
+                <p class="contacts__map-eyebrow">Видео-маршрут</p>
+                <video
+                  class="contacts__route-video"
+                  controls
+                  preload="metadata"
+                  playsinline
+                  poster="assets/images/contacts/route-map.png"
+                >
+                  <source src="assets/videos/contacts/route-to-elgusto.mp4" type="video/mp4" />
+                </video>
+                <figcaption class="contacts__route-caption">Путь к ElGusto от главной дороги</figcaption>
+              </figure>
 
-            <div class="booking-form__field">
-              <label class="booking-form__label" for="bookingPhone">Телефон <span aria-hidden="true">*</span></label>
-              <input class="booking-form__input" id="bookingPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required aria-required="true" inputmode="tel" />
-              <p class="booking-form__error" data-error-for="phone" hidden>Введите номер в формате +7 (XXX) XXX-XX-XX</p>
+              <figure class="contacts__route-item">
+                <p class="contacts__map-eyebrow">Схема проезда</p>
+                <a href="assets/images/contacts/route-map.png" data-lightbox="route" class="contacts__route-link">
+                  <img
+                    class="contacts__route-map"
+                    src="assets/images/contacts/route-map.png"
+                    alt="Схема проезда к ElGusto: поворот с ул. Ленина на ул. Лесную и далее к базе отдыха"
+                    loading="lazy"
+                    width="1200"
+                    height="675"
+                  />
+                </a>
+                <figcaption class="contacts__route-caption">Красными стрелками отмечен маршрут от ул. Ленина</figcaption>
+              </figure>
             </div>
-
-            <button type="submit" class="btn btn--primary booking-form__submit">Забронировать</button>
-            <p class="booking-form__note">* Нажимая кнопку, вы соглашаетесь, что мы перезвоним вам для подтверждения брони.</p>
-          </form>
-
-          <div class="booking-form__success" id="bookingSuccess" role="status" aria-live="polite" hidden>
-            <span class="booking-form__success-icon" aria-hidden="true">✓</span>
-            <h3>Спасибо!</h3>
-            <p>Мы перезвоним в течение 30 минут и подтвердим бронь.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="contacts__map">
-          <div class="contacts__map-card">
-            <p class="contacts__map-eyebrow">Как добраться</p>
-            <p class="contacts__map-body">
-              Из Минеральных Вод — около 3 часов на машине по живописной дороге через перевал. Из Черкесска — 2 часа. Зимой рекомендуем полный привод.
+    <!-- ========== ПОЧЕМУ ОТДЫХ В ГОРАХ ========== -->
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Польза для тела и души</p>
+          <h2 class="section__title">Почему отдых в горах — это лучший подарок вашему здоровью и душе</h2>
+        </div>
+
+        <div class="benefits__layout">
+          <div class="benefits__intro">
+            <p class="benefits__lead">
+              Представьте себе утро, когда вместо шума автомобилей вас будит пение птиц, а первое, что вы ощущаете, — прохладный горный воздух, наполненный ароматом хвои. Здесь каждый вдох становится глубже, мысли — яснее, а организм словно начинает работать по-новому.
             </p>
-            <p class="contacts__map-eyebrow contacts__map-eyebrow--spaced">Координаты</p>
-            <p class="contacts__map-body">43.6654° N, 41.4537° E</p>
+            <p class="benefits__lead">
+              Горы — это место, где отдых превращается в настоящее восстановление сил.
+            </p>
           </div>
 
-          <div class="contacts__route-media">
-            <figure class="contacts__route-item">
-              <p class="contacts__map-eyebrow">Схема проезда</p>
-              <a href="assets/images/contacts/route-map.png" data-lightbox="route" class="contacts__route-link">
-                <img
-                  class="contacts__route-map"
-                  src="assets/images/contacts/route-map.png"
-                  alt="Схема проезда к ElGusto: поворот с ул. Ленина на ул. Лесную и далее к базе отдыха"
-                  loading="lazy"
-                  width="1200"
-                  height="675"
-                />
-              </a>
-              <figcaption class="contacts__route-caption">Красными стрелками отмечен маршрут от ул. Ленина</figcaption>
-            </figure>
+          <article class="benefit">
+            <h3 class="benefit__title">Чистый воздух, который лечит</h3>
+            <p class="benefit__text">
+              Поднимаясь выше уровня моря, вы оставляете позади городской смог, пыль и бесконечный поток машин. Горный воздух значительно чище, содержит меньше аллергенов и насыщен природными фитонцидами хвойных лесов.
+            </p>
+            <p class="benefit__text">Уже через несколько дней многие замечают:</p>
+            <ul class="benefit__list">
+              <li>появляется ощущение легкости при дыхании;</li>
+              <li>улучшается качество сна;</li>
+              <li>снижается уровень усталости;</li>
+              <li>организм быстрее восстанавливается после стрессов.</li>
+            </ul>
+            <p class="benefit__text">Для жителей больших городов такой отдых становится настоящей перезагрузкой.</p>
+          </article>
 
-            <figure class="contacts__route-item">
-              <p class="contacts__map-eyebrow">Видео-маршрут</p>
-              <video
-                class="contacts__route-video"
-                controls
-                preload="metadata"
-                playsinline
-                poster="assets/images/contacts/route-map.png"
-              >
-                <source src="assets/videos/contacts/route-to-elgusto.mp4" type="video/mp4" />
-              </video>
-              <figcaption class="contacts__route-caption">Путь к ElGusto от главной дороги</figcaption>
-            </figure>
-          </div>
+          <article class="benefit">
+            <h3 class="benefit__title">Природный источник энергии</h3>
+            <p class="benefit__text">
+              Горы создают особый микроклимат. Умеренные перепады температуры, свежий воздух и солнечный свет помогают организму адаптироваться к нагрузкам, укрепляют иммунитет и способствуют естественной выработке витамина D.
+            </p>
+            <p class="benefit__text">
+              Именно поэтому после отпуска в горах люди часто возвращаются домой бодрыми, полными сил и вдохновения.
+            </p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Движение, которое приносит удовольствие</h3>
+            <p class="benefit__text">
+              В горах не нужно заставлять себя заниматься спортом — сама природа мотивирует двигаться.
+            </p>
+            <p class="benefit__text">
+              Прогулки по живописным тропам, походы к вершинам, катание на велосипеде, скалолазание, зимой — лыжи и сноуборд. Каждая активность укрепляет сердце, развивает выносливость, помогает поддерживать здоровый вес и дарит заряд положительных эмоций.
+            </p>
+            <p class="benefit__text">Даже обычная прогулка по лесной тропе становится маленьким приключением.</p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Лучшее лекарство от стресса</h3>
+            <p class="benefit__text">
+              Иногда человеку нужно всего лишь оказаться там, где нет постоянных уведомлений, пробок и спешки.
+            </p>
+            <p class="benefit__text">
+              Величественные вершины, шум рек, аромат хвойного леса и бескрайние панорамы помогают расслабиться, восстановить внутреннее равновесие и почувствовать настоящее спокойствие.
+            </p>
+            <p class="benefit__text">После нескольких дней в горах многие отмечают:</p>
+            <ul class="benefit__list">
+              <li>крепкий сон;</li>
+              <li>снижение тревожности;</li>
+              <li>улучшение настроения;</li>
+              <li>ощущение внутренней гармонии.</li>
+            </ul>
+            <p class="benefit__text">Горы напоминают о самом главном — жить настоящим моментом.</p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Идеальный отдых для всей семьи</h3>
+            <p class="benefit__text">Горы объединяют.</p>
+            <p class="benefit__text">
+              Дети с удовольствием исследуют лесные тропы и открывают для себя природу, взрослые наслаждаются красивыми пейзажами и совместным временем без городской суеты.
+            </p>
+            <p class="benefit__text">
+              Каждый найдет занятие по душе — от спокойных прогулок и пикников до активных походов и покорения вершин.
+            </p>
+            <p class="benefit__text">
+              Главное — выбирать маршруты, соответствующие уровню подготовки, чтобы отдых был не только ярким, но и безопасным.
+            </p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Зимой горы становятся сказкой</h3>
+            <p class="benefit__text">
+              С приходом зимы горные пейзажи превращаются в настоящий снежный рай.
+            </p>
+            <p class="benefit__text">
+              Лыжи, сноуборд, прогулки по заснеженным лесам, свежий морозный воздух и уютные вечера у камина создают атмосферу, в которую хочется возвращаться снова и снова.
+            </p>
+            <p class="benefit__text">
+              Это идеальное сочетание активного отдыха, здоровья и незабываемых впечатлений.
+            </p>
+          </article>
+
+          <article class="benefit benefit--highlight">
+            <h3 class="benefit__title">Позвольте себе настоящее восстановление</h3>
+            <p class="benefit__text">
+              Горы дарят гораздо больше, чем красивые фотографии.
+            </p>
+            <p class="benefit__text">
+              Они помогают восстановить силы, укрепить здоровье, наполниться энергией и снова почувствовать радость жизни.
+            </p>
+            <p class="benefit__text">
+              Подарите себе несколько дней среди величественных вершин, чистейшего воздуха и первозданной природы — и вы поймете, почему люди возвращаются в горы снова и снова.
+            </p>
+            <p class="benefits__conclusion">
+              <strong>Отдых в горах — это инвестиция в ваше здоровье, хорошее настроение и качество жизни. Сделайте первый шаг навстречу природе уже сегодня.</strong>
+            </p>
+            <div class="benefits__cta">
+              <a href="https://t.me/elgustoarkhyz" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Забронировать</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
