@@ -23,8 +23,7 @@ const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '')
 
 const TELEGRAM_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '').trim();
 
-// Force disable dry-run during debugging
-const TELEGRAM_DRY_RUN = false;
+const TELEGRAM_DRY_RUN = isEnabled(process.env.TELEGRAM_DRY_RUN);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 const ROOM_LABELS = {
@@ -298,11 +297,6 @@ function startTelegramPolling() {
     try {
       const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=${tgOffset}&timeout=30`;
 
-      // Debug once to verify URL correctness
-      if (tgOffset === 0) {
-        console.log('TELEGRAM URL:', url);
-      }
-
       const res = await fetch(url);
       const data = await res.json();
 
@@ -312,7 +306,6 @@ function startTelegramPolling() {
       }
 
       for (const update of data.result) {
-        console.log('NEW UPDATE:', update);
         tgOffset = update.update_id + 1;
         await handleUpdate(update);
       }
