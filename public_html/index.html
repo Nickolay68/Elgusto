@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ElGusto — база отдыха в горах Архыза, Кавказ. Баня, бассейн, прогулки. Уютные деревянные домики в окружении сосново-букового леса." />
+  <meta name="theme-color" content="#2a1810" />
+  <title>ElGusto — отдых в горах Архыза</title>
+
+  <!-- Шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Стили -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Фавикон -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232a1810'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Georgia' font-size='56' fill='%23e8a85c' font-style='italic'%3EE%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ========== ШАПКА ========== -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <nav class="nav nav--centered" id="nav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li><a href="#about" class="nav__link">О нас</a></li>
+          <li><a href="#rooms" class="nav__link">Номера</a></li>
+          <li><a href="#services" class="nav__link">Услуги</a></li>
+          <li><a href="#summer" class="nav__link">Лето</a></li>
+          <li><a href="#winter" class="nav__link">Зима</a></li>
+          <li><a href="#contacts" class="nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+      <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero/hero.jpg">
+        <source src="assets/videos/summer/leto.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content container">
+        <p class="hero__eyebrow">База отдыха · Архыз, Кавказ</p>
+        <h1 class="hero__title">ElGusto</h1>
+        <p class="hero__subtitle">
+          Место, где время замедляет шаг. Деревянные домики, баня на дровах, тёплый бассейн и горные тропы — в самом сердце Кавказа.
+        </p>
+        <div class="hero__actions">
+          <a href="#about" class="btn btn--ghost">Узнать больше</a>
+        </div>
+        <a href="#about" class="hero__scroll" aria-label="Прокрутить вниз">
+          <span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== О НАС ========== -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="section__eyebrow">Добро пожаловать</p>
+          <h2 class="section__title">Отдых в горах,<br />который чувствуешь</h2>
+          <p class="about__lead">
+            ElGusto — это уютная база отдыха в самом сердце Кавказа, в окружении сосново-букового леса у подножия гор Архыза.
+          </p>
+          <p class="about__body">
+            Здесь нет шумных вечеринок и толп туристов. Только тишина, запах дерева, горячий пар русской бани и звёзды над горами. Летом — солнце и зелень, зимой — снег, тишина и горячий чай после бани. Мы создали место, куда хочется возвращаться.
+          </p>
+
+          <ul class="about__features">
+            <li class="about__feature">
+              <span class="about__feature-icon">🌲</span>
+              <div>
+                <h3>Уединение</h3>
+                <p>Вдали от проезжей части, в окружении леса</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-icon">♨️</span>
+              <div>
+                <h3>Термальный отдых</h3>
+                <p>Баня на дровах, чан, бассейн с подогревом, купели, СПА зона.</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-icon">🏔️</span>
+              <div>
+                <h3>Горы рядом</h3>
+                <p>Пешие маршруты по экотропам Архыза</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about__gallery">
+          <img src="assets/images/hero/hero-winter.png" alt="Зимний закат над базой" class="about__img about__img--1" />
+          <img src="assets/images/bath/chan.jpg" alt="Горячий чан под открытым небом" class="about__img about__img--2" />
+          <img src="assets/images/winter/05.jpg" alt="Деревянные домики в снегу" class="about__img about__img--3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== НОМЕРА ========== -->
+    <section class="section rooms" id="rooms">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Проживание</p>
+          <h2 class="section__title">Номера и домики</h2>
+          <p class="section__lead">
+            Тёплые деревянные домики с панорамными окнами, видом на лес и всем необходимым для комфортного отдыха.
+          </p>
+        </div>
+
+        <div class="rooms__grid">
+          <a href="assets/images/rooms/01.jpg" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/01.jpg" alt="Стандарт" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Стандарт</h3>
+              <p>Уютный номер для двоих с видом на лес</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/02.jpg" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/02.jpg" alt="Комфорт" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Комфорт</h3>
+              <p>Просторный номер с террасой и панорамным окном</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/03.jpg" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/03.jpg" alt="Семейный" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Семейный</h3>
+              <p>Двухкомнатный домик для семьи или компании</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/04.jpg" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/04.jpg" alt="Делюкс" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Делюкс</h3>
+              <p>Домик с собственным чаном и камином</p>
+            </div>
+          </a>
+          <a href="assets/images/rooms/05.jpg" class="room-card" data-lightbox="rooms">
+            <img src="assets/images/rooms/05.jpg" alt="Лофт" class="room-card__img" />
+            <div class="room-card__body">
+              <h3>Лофт</h3>
+              <p>Двухэтажный домик с баней на дровах</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== УСЛУГИ ========== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Что мы предлагаем</p>
+          <h2 class="section__title">Услуги и впечатления</h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v6" />
+                <path d="M5 8h14a2 2 0 0 1 2 2v2a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2Z" />
+                <path d="M7 18v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2" />
+                <path d="M9 22h6" />
+              </svg>
+            </div>
+            <h3>Баня на дровах</h3>
+            <p>
+              Русская парная с вениками, кадушка с ледяной водой, купель под открытым небом и чай на горных травах после парения.
+            </p>
+            <a href="#summer" class="service-card__link">Подробнее →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h20" />
+                <path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" />
+                <path d="M3 12v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+                <path d="M7 16v2" />
+                <path d="M17 16v2" />
+              </svg>
+            </div>
+            <h3>Бассейн с подогревом</h3>
+            <p>
+              Открытый бассейн с подогревом. Летом — для купания, зимой — для контрастного окунания после бани под звёздами.
+            </p>
+            <a href="#summer" class="service-card__link">Подробнее →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 20 6-6 4 4 8-8" />
+                <path d="M14 10h7v7" />
+              </svg>
+            </div>
+            <h3>Горные прогулки</h3>
+            <p>
+              Пешие маршруты по экотропам Архыза: озёра, водопады, панорамные вершины. Подберём маршрут под ваш уровень.
+            </p>
+            <a href="#summer" class="service-card__link">Подробнее →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЛЕТО ========== -->
+    <section class="season season--summer" id="summer">
+      <div class="season__hero">
+        <div class="season__hero-media">
+          <img src="assets/images/summer/02.jpg" alt="Лето в горах Архыза" class="season__hero-img" />
+          <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/summer/02.jpg">
+            <source src="assets/videos/summer/leto.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="season__hero-content container">
+          <p class="season__eyebrow">Сезон · Июнь — Сентябрь</p>
+          <h2 class="season__title">Лето в горах</h2>
+          <p class="season__lead">
+            Солнце, зелень сосново-букового леса, тёплые вечера у бассейна и горные тропы под облаками.
+          </p>
+        </div>
+      </div>
+
+      <div class="container season__content">
+        <div class="season__text">
+          <p>
+            Летний Архыз — это россыпь озёр, шумные горные ручьи, ягоды в лесу и закаты, от которых замираешь. Утром — прогулка по экотропе, днём — купание в бассейне, вечером — ужин на террасе и баня с вениками.
+          </p>
+        </div>
+
+        <div class="gallery" data-lightbox-group="summer">
+          <a href="assets/images/summer/01.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/01.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/03.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/03.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/04.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/04.jpg" alt="Лето" loading="lazy" />
+          </a>
+          <a href="assets/images/summer/05.jpg" class="gallery__item" data-lightbox="summer">
+            <img src="assets/images/summer/05.jpg" alt="Лето" loading="lazy" />
+          </a>
+        </div>
+
+        <div class="videos">
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/summer/06.jpg">
+              <source src="assets/videos/summer/leto1.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">блаженство в горной воде</p>
+          </div>
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/winter/04.jpg">
+              <source src="assets/videos/winter/img-0915.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Закаляйся, если хочешь быть здоровым!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЗИМА ========== -->
+    <section class="season season--winter" id="winter">
+      <div class="season__hero">
+        <div class="season__hero-media">
+          <img src="assets/images/winter/01.png" alt="Зима в горах Архыза" class="season__hero-img" />
+          <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/winter/01.png">
+            <source src="assets/videos/winter/img-0875.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="season__hero-content container">
+          <p class="season__eyebrow">Сезон · Декабрь — Март</p>
+          <h2 class="season__title">Зима в горах</h2>
+          <p class="season__lead">
+            Заснеженный лес, тишина, горячая баня, купель под звёздами и тёплый чай на горных травах.
+          </p>
+        </div>
+      </div>
+
+      <div class="container season__content">
+        <div class="season__text">
+          <p>
+            Зимний Архыз — это снег, который скрипит под ногами, дым из трубы деревянного домика и ощущение полной уединённости. Прогрейтесь в бане, нырните в купель, любуйтесь звёздами над горами.
+          </p>
+        </div>
+
+        <div class="gallery" data-lightbox-group="winter">
+          <a href="assets/images/winter/02.png" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/02.png" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/03.png" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/03.png" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/04.jpg" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/04.jpg" alt="Зима" loading="lazy" />
+          </a>
+          <a href="assets/images/winter/05.jpg" class="gallery__item" data-lightbox="winter">
+            <img src="assets/images/winter/05.jpg" alt="Зима" loading="lazy" />
+          </a>
+        </div>
+
+        <div class="videos">
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/winter/02.png">
+              <source src="assets/videos/winter/img-0881.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Утро в зимнем лесу</p>
+          </div>
+          <div class="video-block">
+            <video controls preload="metadata" poster="assets/images/winter/06.jpg">
+              <source src="assets/videos/summer/pool.mp4" type="video/mp4" />
+            </video>
+            <p class="video-block__caption">Закаляйся, если хочешь быть здоровым!</p>
+          </div>
+        </div>
+
+        <!-- Банный блок -->
+        <div class="bath-block">
+          <img src="assets/images/bath/chan.jpg" alt="Горячий чан" class="bath-block__img" />
+          <div class="bath-block__text">
+            <h3>Горячий чан под открытым небом</h3>
+            <p>
+              Деревянный чан с горячей водой на свежем воздухе — зимой среди снега, летом среди зелени. Идеальное сочетание после бани или перед сном.
+            </p>
+            <a href="https://t.me/elgustoarkhyz" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Забронировать</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== КОНТАКТЫ ========== -->
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__grid">
+        <div class="contacts__text">
+          <p class="section__eyebrow">Свяжитесь с нами</p>
+          <h2 class="section__title">Готовы забронировать?</h2>
+          <p class="section__lead">
+            Позвоните нам — подберём удобные даты, домик и программу отдыха. У нас всегда найдётся для Вас уютное место.
+          </p>
+
+          <ul class="contacts__list">
+            <li class="contacts__item">
+              <span class="contacts__icon">📞</span>
+              <div>
+                <p class="contacts__label">Телефон</p>
+                <a href="tel:+79969866622" class="contacts__value">+7 (996) 986-66-22</a>
+              </div>
+            </li>
+            <li class="contacts__item">
+              <span class="contacts__icon">📍</span>
+              <div>
+                <p class="contacts__label">Адрес</p>
+                <p class="contacts__value">Архыз, Карачаево-Черкесия, Кавказ</p>
+              </div>
+            </li>
+            <li class="contacts__item">
+              <span class="contacts__icon">🕐</span>
+              <div>
+                <p class="contacts__label">Заезд / Выезд</p>
+                <p class="contacts__value">с 14:00 / до 12:00</p>
+              </div>
+            </li>
+          </ul>
+
+          <a href="https://t.me/elgustoarkhyz" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg">Забронировать</a>
+        </div>
+
+        <div class="contacts__form reveal">
+          <div class="contacts__map">
+            <div class="contacts__map-card">
+              <p class="contacts__map-eyebrow">Как добраться</p>
+              <p class="contacts__map-body">
+                Из Минеральных Вод — около 3 часов на машине по живописной дороге через перевал. Из Черкесска — 2 часа. Зимой рекомендуем полный привод.
+              </p>
+              <p class="contacts__map-eyebrow contacts__map-eyebrow--spaced">Координаты</p>
+              <p class="contacts__map-body">43.6654° N, 41.4537° E</p>
+            </div>
+
+            <div class="contacts__route-media">
+              <figure class="contacts__route-item">
+                <p class="contacts__map-eyebrow">Видео-маршрут</p>
+                <video
+                  class="contacts__route-video"
+                  controls
+                  preload="metadata"
+                  playsinline
+                  poster="assets/images/contacts/route-map.jpg"
+                >
+                  <source src="assets/videos/contacts/route-to-elgusto.mp4" type="video/mp4" />
+                </video>
+                <figcaption class="contacts__route-caption">Путь к ElGusto от главной дороги</figcaption>
+              </figure>
+
+              <figure class="contacts__route-item">
+                <p class="contacts__map-eyebrow">Схема проезда</p>
+                <a href="assets/images/contacts/route-map.jpg" data-lightbox="route" class="contacts__route-link">
+                  <img
+                    class="contacts__route-map"
+                    src="assets/images/contacts/route-map.jpg"
+                    alt="Схема проезда к ElGusto: поворот с ул. Ленина на ул. Лесную и далее к базе отдыха"
+                    loading="lazy"
+                    width="1200"
+                    height="675"
+                  />
+                </a>
+                <figcaption class="contacts__route-caption">Красными стрелками отмечен маршрут от ул. Ленина</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ПОЧЕМУ ОТДЫХ В ГОРАХ ========== -->
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Польза для тела и души</p>
+          <h2 class="section__title">Почему отдых в горах — это лучший подарок вашему здоровью и душе</h2>
+        </div>
+
+        <div class="benefits__layout">
+          <div class="benefits__intro">
+            <p class="benefits__lead">
+              Представьте себе утро, когда вместо шума автомобилей вас будит пение птиц, а первое, что вы ощущаете, — прохладный горный воздух, наполненный ароматом хвои. Здесь каждый вдох становится глубже, мысли — яснее, а организм словно начинает работать по-новому.
+            </p>
+            <p class="benefits__lead">
+              Горы — это место, где отдых превращается в настоящее восстановление сил.
+            </p>
+          </div>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Чистый воздух, который лечит</h3>
+            <p class="benefit__text">
+              Поднимаясь выше уровня моря, вы оставляете позади городской смог, пыль и бесконечный поток машин. Горный воздух значительно чище, содержит меньше аллергенов и насыщен природными фитонцидами хвойных лесов.
+            </p>
+            <p class="benefit__text">Уже через несколько дней многие замечают:</p>
+            <ul class="benefit__list">
+              <li>появляется ощущение легкости при дыхании;</li>
+              <li>улучшается качество сна;</li>
+              <li>снижается уровень усталости;</li>
+              <li>организм быстрее восстанавливается после стрессов.</li>
+            </ul>
+            <p class="benefit__text">Для жителей больших городов такой отдых становится настоящей перезагрузкой.</p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Природный источник энергии</h3>
+            <p class="benefit__text">
+              Горы создают особый микроклимат. Умеренные перепады температуры, свежий воздух и солнечный свет помогают организму адаптироваться к нагрузкам, укрепляют иммунитет и способствуют естественной выработке витамина D.
+            </p>
+            <p class="benefit__text">
+              Именно поэтому после отпуска в горах люди часто возвращаются домой бодрыми, полными сил и вдохновения.
+            </p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Движение, которое приносит удовольствие</h3>
+            <p class="benefit__text">
+              В горах не нужно заставлять себя заниматься спортом — сама природа мотивирует двигаться.
+            </p>
+            <p class="benefit__text">
+              Прогулки по живописным тропам, походы к вершинам, катание на велосипеде, скалолазание, зимой — лыжи и сноуборд. Каждая активность укрепляет сердце, развивает выносливость, помогает поддерживать здоровый вес и дарит заряд положительных эмоций.
+            </p>
+            <p class="benefit__text">Даже обычная прогулка по лесной тропе становится маленьким приключением.</p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Лучшее лекарство от стресса</h3>
+            <p class="benefit__text">
+              Иногда человеку нужно всего лишь оказаться там, где нет постоянных уведомлений, пробок и спешки.
+            </p>
+            <p class="benefit__text">
+              Величественные вершины, шум рек, аромат хвойного леса и бескрайние панорамы помогают расслабиться, восстановить внутреннее равновесие и почувствовать настоящее спокойствие.
+            </p>
+            <p class="benefit__text">После нескольких дней в горах многие отмечают:</p>
+            <ul class="benefit__list">
+              <li>крепкий сон;</li>
+              <li>снижение тревожности;</li>
+              <li>улучшение настроения;</li>
+              <li>ощущение внутренней гармонии.</li>
+            </ul>
+            <p class="benefit__text">Горы напоминают о самом главном — жить настоящим моментом.</p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Идеальный отдых для всей семьи</h3>
+            <p class="benefit__text">Горы объединяют.</p>
+            <p class="benefit__text">
+              Дети с удовольствием исследуют лесные тропы и открывают для себя природу, взрослые наслаждаются красивыми пейзажами и совместным временем без городской суеты.
+            </p>
+            <p class="benefit__text">
+              Каждый найдет занятие по душе — от спокойных прогулок и пикников до активных походов и покорения вершин.
+            </p>
+            <p class="benefit__text">
+              Главное — выбирать маршруты, соответствующие уровню подготовки, чтобы отдых был не только ярким, но и безопасным.
+            </p>
+          </article>
+
+          <article class="benefit">
+            <h3 class="benefit__title">Зимой горы становятся сказкой</h3>
+            <p class="benefit__text">
+              С приходом зимы горные пейзажи превращаются в настоящий снежный рай.
+            </p>
+            <p class="benefit__text">
+              Лыжи, сноуборд, прогулки по заснеженным лесам, свежий морозный воздух и уютные вечера у камина создают атмосферу, в которую хочется возвращаться снова и снова.
+            </p>
+            <p class="benefit__text">
+              Это идеальное сочетание активного отдыха, здоровья и незабываемых впечатлений.
+            </p>
+          </article>
+
+          <article class="benefit benefit--highlight">
+            <h3 class="benefit__title">Позвольте себе настоящее восстановление</h3>
+            <p class="benefit__text">
+              Горы дарят гораздо больше, чем красивые фотографии.
+            </p>
+            <p class="benefit__text">
+              Они помогают восстановить силы, укрепить здоровье, наполниться энергией и снова почувствовать радость жизни.
+            </p>
+            <p class="benefit__text">
+              Подарите себе несколько дней среди величественных вершин, чистейшего воздуха и первозданной природы — и вы поймете, почему люди возвращаются в горы снова и снова.
+            </p>
+            <p class="benefits__conclusion">
+              <strong>Отдых в горах — это инвестиция в ваше здоровье, хорошее настроение и качество жизни. Сделайте первый шаг навстречу природе уже сегодня.</strong>
+            </p>
+            <div class="benefits__cta">
+              <a href="https://t.me/elgustoarkhyz" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Забронировать</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== ПОДВАЛ ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="footer__logo">El<span class="footer__logo-accent">Gusto</span></a>
+      <p class="footer__tagline">Отдых в горах Архыза · Баня · Бассейн · Прогулки</p>
+      <p class="footer__copy">© 2026 ElGusto. Архыз, Кавказ.</p>
+    </div>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Предыдущее">‹</button>
+    <img class="lightbox__img" id="lightboxImg" alt="" />
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Следующее">›</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
