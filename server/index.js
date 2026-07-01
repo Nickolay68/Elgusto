@@ -137,6 +137,13 @@ app.listen(PORT, function () {
 
 process.on('SIGTERM', () => {
   logger.info('Shutting down...');
+  stopTelegramPolling();
+  process.exit(0);
+});
+
+process.on('SIGINT', () => {
+  logger.info('Shutting down (SIGINT)...');
+  stopTelegramPolling();
   process.exit(0);
 });
 
@@ -289,28 +296,60 @@ function isEnabled(value) {
 
 // --- Telegram polling ---
 let tgOffset = 0;
+let tgPollingActive = false;
+const POLL_TIMEOUT_SEC = 25;     // long-poll: висим до 25 сек, ждём апдейты
+const POLL_PAUSE_MS = 1000;      // пауза между итерациями, чтобы не молотить
+const POLL_BACKOFF_MS = 5000;    // пауза при сетевых ошибках
+
+async function pollOnce() {
+  const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=${tgOffset}&timeout=${POLL_TIMEOUT_SEC}`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  // 409 = кто-то ещё polling'ится с тем же токеном. Не падаем, ждём и пробуем снова.
+  if (data.error_code === 409) {
+    logger.warn({ data }, 'Telegram getUpdates conflict (409) — another instance is polling?');
+    return { conflict: true };
+  }
+
+  if (!data.ok) {
+    logger.error({ data }, 'Telegram getUpdates error');
+    return { error: data };
+  }
+
+  for (const update of data.result) {
+    tgOffset = update.update_id + 1;
+    await handleUpdate(update);
+  }
+
+  return { updates: data.result.length };
+}
 
 function startTelegramPolling() {
+  if (tgPollingActive) {
+    logger.warn('Telegram polling already started, skipping duplicate start');
+    return;
+  }
+  tgPollingActive = true;
+
   logger.info('Starting Telegram polling...');
 
-  setInterval(async () => {
-    try {
-      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=${tgOffset}&timeout=30`;
-
-      const res = await fetch(url);
-      const data = await res.json();
-
-      if (!data.ok) {
-        logger.error({ data }, 'Telegram getUpdates error');
-        return;
+  (async function loop() {
+    while (tgPollingActive) {
+      try {
+        await pollOnce();
+        await new Promise(r => setTimeout(r, POLL_PAUSE_MS));
+      } catch (e) {
+        // Сетевые ошибки (ECONNRESET, DNS, etc.) — не падаем, делаем backoff
+        logger.error({ err: e }, 'Polling error, backing off');
+        await new Promise(r => setTimeout(r, POLL_BACKOFF_MS));
       }
-
-      for (const update of data.result) {
-        tgOffset = update.update_id + 1;
-        await handleUpdate(update);
-      }
-    } catch (e) {
-      logger.error({ err: e }, 'Polling error');
     }
-  }, 1000);
+    logger.info('Telegram polling stopped');
+  })();
+}
+
+function stopTelegramPolling() {
+  tgPollingActive = false;
 }
