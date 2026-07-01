@@ -1,32 +1,33 @@
+# Node
 node_modules/
 dist/
 build/
-
-.env
-.env.local
-.env.*.local
-
 *.log
 *.cache
 .cache/
 .history/
 
+# Env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS
 .DS_Store
 Thumbs.db
 
+# IDE
 .vscode/
 .idea/
 
+# Aider (keep skills, ignore rest)
 .aider*
 !.aider/
-.aider/*
 !.aider/skills/
 !.aider/skills/**
-.aider*
-.env
-.aider*
-.env
-.aider*
-.env
-.aider*
-.env
+
+# Backups / large archives
+*.rar
+*.zip
+*.7z
