@@ -32,7 +32,8 @@
     "express-rate-limit": "^7.3.0",
     "helmet": "^7.2.0",
     "openai": "^6.44.0",
-    "pino": "^9.0.0"
+    "pino": "^9.0.0",
+    "undici": "^8.5.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",

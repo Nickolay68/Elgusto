@@ -7,8 +7,43 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const cors = require('cors');
 const pino = require('pino');
+const { setGlobalDispatcher, ProxyAgent } = require('undici');
 
 dotenv.config();
+
+// --- Proxy support ---
+// Если задан TELEGRAM_PROXY_URL (или HTTPS_PROXY) — все встроенные fetch()
+// в этом процессе пойдут через указанный HTTPS-прокси. Полезно, когда с
+// текущей машины/сервера прямой доступ к api.telegram.org зафильтрован.
+//
+// Формат: http(s)://user:pass@host:port
+// Если прокси не задан — fetch() работает как обычно, без изменений.
+(function initProxy() {
+  const proxyUrl =
+    process.env.TELEGRAM_PROXY_URL ||
+    process.env.HTTPS_PROXY ||
+    process.env.HTTP_PROXY ||
+    process.env.https_proxy ||
+    process.env.http_proxy;
+
+  if (!proxyUrl) return;
+
+  try {
+    const agent = new ProxyAgent({
+      uri: proxyUrl,
+      // Таймаут коннекта к прокси — чтобы не висеть вечно, если прокси мёртв.
+      connectTimeout: 10_000,
+      bodyTimeout: 30_000,
+      headersTimeout: 30_000,
+    });
+    setGlobalDispatcher(agent);
+    // Логируем только факт, что прокси включён, и маску хоста (без логина/пароля).
+    const masked = proxyUrl.replace(/\/\/[^@]+@/, '//***@');
+    console.log('Telegram proxy enabled:', masked);
+  } catch (e) {
+    console.error('Failed to initialize proxy agent:', e.message);
+  }
+})();
 
 const app = express();
 const logger = pino();
