@@ -432,3 +432,37 @@
 
   initBookingForm();
 })();
+
+/* ========== ПОГОДА: ФОЛБЭК ДЛЯ IFRAME GISMETEO ==========
+   Gismeteo отдаёт X-Frame-Options: SAMEORIGIN, поэтому в iframe
+   на стороннем домене часто показывается пустая страница без
+   события 'error'. Ждём 6 секунд: если iframe не загрузился —
+   показываем текстовый fallback с кнопкой «Открыть на Gismeteo».
+   ============================================================ */
+(function initWeatherFallback() {
+  const frame = document.querySelector('.weather__iframe');
+  const fallback = document.querySelector('.weather__fallback');
+  if (!frame || !fallback) return;
+
+  let resolved = false;
+  const showFallback = () => {
+    if (resolved) return;
+    resolved = true;
+    fallback.hidden = false;
+  };
+
+  // На случай, когда Gismeteo всё-таки шлёт событие ошибки.
+  frame.addEventListener('error', showFallback, { once: true });
+
+  // Страховка: если за 6 секунд ничего не произошло, считаем фрейм
+  // заблокированным и показываем fallback.
+  setTimeout(showFallback, 6000);
+
+  // Если Gismeteo поддерживает window.postMessage, отменим fallback
+  // при получении любого сообщения от iframe.
+  window.addEventListener('message', (event) => {
+    if (event && event.source === frame.contentWindow) {
+      resolved = true;
+    }
+  });
+})();

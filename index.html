@@ -33,6 +33,7 @@
           <li><a href="#services" class="nav__link">Услуги</a></li>
           <li><a href="#summer" class="nav__link">Лето</a></li>
           <li><a href="#winter" class="nav__link">Зима</a></li>
+          <li><a href="#weather" class="nav__link">Погода</a></li>
           <li><a href="#contacts" class="nav__link">Контакты</a></li>
         </ul>
       </nav>
@@ -288,7 +289,7 @@
         <div class="season__hero-media">
           <img src="assets/images/winter/01.png" alt="Зима в горах Архыза" class="season__hero-img" />
           <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/winter/01.png">
-            <source src="assets/videos/winter/img-0875.mp4" type="video/mp4" />
+            <source src="assets/videos/winter/img-0881.mp4" type="video/mp4" />
           </video>
         </div>
         <div class="season__hero-content container">
@@ -330,7 +331,7 @@
             <p class="video-block__caption">Утро в зимнем лесу</p>
           </div>
           <div class="video-block">
-            <video controls preload="metadata" poster="assets/images/winter/06.jpg">
+            <video controls preload="metadata" poster="assets/images/winter/05.jpg">
               <source src="assets/videos/summer/pool.mp4" type="video/mp4" />
             </video>
             <p class="video-block__caption">Закаляйся, если хочешь быть здоровым!</p>
@@ -430,6 +431,61 @@
               </figure>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ПОГОДА В АРХЫЗЕ ========== -->
+    <section class="section weather" id="weather" aria-labelledby="weather-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title" id="weather-title">Прогноз для наших гостей</h2>
+          <p class="section__lead">
+            Перед поездкой загляните сюда — чтобы собрать правильный рюкзак и выбрать день для радиальных маршрутов.
+          </p>
+        </div>
+
+        <div class="weather__frame reveal" data-source="gismeteo">
+          <iframe
+            class="weather__iframe"
+            src="https://www.gismeteo.ru/weather-arkhyz-10920/10-days/"
+            title="Погода в Архызе на 10 дней — Gismeteo"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allow="geolocation 'none'; microphone 'none'; camera 'none'; payment 'none'; display-capture 'none'; autoplay 'none'"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
+          ></iframe>
+
+          <noscript>
+            <p class="weather__noscript">
+              Для отображения прогноза нужен JavaScript. Откройте прогноз напрямую на сайте Gismeteo.
+            </p>
+          </noscript>
+
+          <div class="weather__fallback" hidden>
+            <p class="weather__fallback-title">Не удалось загрузить виджет?</p>
+            <p class="weather__fallback-text">
+              Откройте прогноз погоды в&nbsp;Архызе на&nbsp;10&nbsp;дней напрямую на&nbsp;сайте Gismeteo.
+            </p>
+            <a
+              class="btn btn--primary"
+              href="https://www.gismeteo.ru/weather-arkhyz-10920/10-days/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Открыть прогноз на Gismeteo →
+            </a>
+          </div>
+
+          <p class="weather__attribution">
+            Данные предоставлены сервисом
+            <a
+              href="https://www.gismeteo.ru/weather-arkhyz-10920/10-days/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Gismeteo</a>.
+            ElGusto не несёт ответственности за точность прогноза.
+          </p>
         </div>
       </div>
     </section>
