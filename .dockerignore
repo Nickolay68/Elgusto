@@ -1,0 +1,17 @@
+.git
+.github
+.aider
+.aider*
+.claude
+.cursor
+node_modules
+playwright-report
+test-results
+.playwright
+.env
+*.log
+*.mbtree
+*.temp
+public_html.rar
+dist
+build

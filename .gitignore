@@ -36,3 +36,7 @@ Thumbs.db
 *.rar
 *.zip
 *.7z
+
+# Original and optimized media - keep locally only
+MEDIA_ORIGINALS/
+MEDIA_OPTIMIZED/

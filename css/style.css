@@ -701,15 +701,26 @@ ul {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
-.season__hero-img,
-.season__hero-video {
+.season__hero-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.season__hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  min-width: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
 }
 
 .season__hero-video {
@@ -1536,4 +1547,10 @@ a.contacts__value:hover {
   .weather__iframe {
     height: 720px;
   }
+}
+
+/* Показываем нижнюю часть видео */
+.video-block__media--bottom {
+  object-fit: cover;
+  object-position: center 85%;
 }

@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const fs = require('fs/promises');
 const express = require('express');
 const dotenv = require('dotenv');
 const helmet = require('helmet');
@@ -49,7 +50,7 @@ const app = express();
 const logger = pino();
 const { handleUpdate } = require('./bot');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 8000;
 // Hard-sanitize token (remove BOM, spaces, newlines)
 const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '')
   .replace(/\uFEFF/g, '')
@@ -60,6 +61,9 @@ const TELEGRAM_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '').trim();
 
 const TELEGRAM_DRY_RUN = isEnabled(process.env.TELEGRAM_DRY_RUN);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
+const PUBLIC_HTML_ROOT = path.join(PROJECT_ROOT, 'public_html');
+const LIVE_RELOAD_ENABLED = process.env.NODE_ENV !== 'production' && isEnabled(process.env.LIVE_RELOAD ?? 'true');
+const liveReloadClients = new Set();
 
 const ROOM_LABELS = {
   standard: 'Стандарт',
@@ -79,7 +83,19 @@ if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
 
 app.use(express.json({ limit: '30kb' }));
 app.use(express.urlencoded({ extended: false }));
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: {
+        // Open-Meteo — внешний API для виджета погоды в /api/weather и прямого fetch в js/weather.js
+        'connect-src': ["'self'", 'https://api.open-meteo.com'],
+        'img-src': ["'self'", 'data:', 'https:'],
+        'style-src': ["'self'", 'https:', "'unsafe-inline'"],
+      },
+    },
+  }),
+);
 app.use(cors());
 
 // Rate limiting for API
@@ -88,7 +104,49 @@ app.use('/api/', rateLimit({
   max: 20,
 }));
 
-app.use(express.static(PROJECT_ROOT));
+app.get(['/', '/index.html'], async (req, res, next) => {
+  if (!LIVE_RELOAD_ENABLED) {
+    return next();
+  }
+
+  try {
+    const htmlPath = path.join(PUBLIC_HTML_ROOT, 'index.html');
+    const html = await fs.readFile(htmlPath, 'utf8');
+    res.type('html').send(injectLiveReloadScript(html));
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/__live-reload', (req, res) => {
+  if (!LIVE_RELOAD_ENABLED) {
+    return res.sendStatus(404);
+  }
+
+  res.status(200);
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders?.();
+  res.write('retry: 1000\n\n');
+
+  liveReloadClients.add(res);
+
+  req.on('close', () => {
+    liveReloadClients.delete(res);
+  });
+});
+
+app.post('/__reload', (req, res) => {
+  if (!LIVE_RELOAD_ENABLED) {
+    return res.sendStatus(404);
+  }
+
+  broadcastLiveReload();
+  return res.json({ ok: true });
+});
+
+app.use(express.static(PUBLIC_HTML_ROOT));
 
 app.post('/api/booking', async function (req, res) {
   try {
@@ -162,12 +220,11 @@ app.listen(PORT, function () {
   logger.info(`ElGusto server is running on http://localhost:${PORT}`);
 
   if (TELEGRAM_DRY_RUN) {
-    logger.info('Telegram dry-run mode enabled');
+    logger.info('Telegram dry-run mode enabled. Polling is disabled.');
+  } else {
+    logger.info('Starting Telegram polling...');
+    startTelegramPolling();
   }
-
-  // Start Telegram polling (dev-friendly, no webhook needed)
-  // Always start polling in dev to avoid env issues
-  startTelegramPolling();
 });
 
 process.on('SIGTERM', () => {
@@ -327,6 +384,49 @@ function formatDate(isoDate) {
 
 function isEnabled(value) {
   return ['1', 'true', 'yes', 'on'].includes(String(value || '').trim().toLowerCase());
+}
+
+function injectLiveReloadScript(html) {
+  const script = `
+<script>
+(function () {
+  if (window.__ELGUSTO_LIVE_RELOAD__) return;
+  window.__ELGUSTO_LIVE_RELOAD__ = true;
+
+  function connect() {
+    var source = new EventSource('/__live-reload');
+
+    source.addEventListener('reload', function () {
+      window.location.reload();
+    });
+
+    source.onerror = function () {
+      source.close();
+      window.setTimeout(connect, 1000);
+    };
+  }
+
+  connect();
+})();
+</script>`;
+
+  if (html.includes('</body>')) {
+    return html.replace('</body>', `${script}\n</body>`);
+  }
+
+  return html + script;
+}
+
+function broadcastLiveReload() {
+  const payload = `event: reload\ndata: ${JSON.stringify({ ts: Date.now() })}\n\n`;
+
+  for (const client of liveReloadClients) {
+    try {
+      client.write(payload);
+    } catch (error) {
+      liveReloadClients.delete(client);
+    }
+  }
 }
 
 // --- Telegram polling ---

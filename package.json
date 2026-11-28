@@ -5,8 +5,13 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node server/index.js",
-    "start:test": "cross-env NODE_ENV=test TELEGRAM_DRY_RUN=true PORT=3000 node server/index.js",
+    "dev": "node scripts/dev-server.mjs",
+    "build:public": "node scripts/build-public-html.mjs",
+    "start:test": "cross-env NODE_ENV=test TELEGRAM_DRY_RUN=true PORT=8000 node server/index.js",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f --tail=100",
     "test:install": "playwright install chromium",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
@@ -33,7 +38,7 @@
     "helmet": "^7.2.0",
     "openai": "^6.44.0",
     "pino": "^9.0.0",
-    "undici": "^8.5.0"
+    "undici": "^6.27.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",

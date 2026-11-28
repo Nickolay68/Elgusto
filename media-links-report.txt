@@ -1,0 +1,50 @@
+﻿C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 53 | <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero/hero.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 54 | <source src="assets/videos/hero/01.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 112 | <img src="assets/images/winter/winter.webp" alt="Зимний закат над базой" class="about__img about__img--1" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 113 | <img src="assets/images/bath/Чан.webp" alt="Горячий чан под открытым небом" class="about__img about__img--2" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 114 | <img src="assets/images/winter/25.webp" alt="Деревянные домики в снегу" class="about__img about__img--3" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 131 | <a href="assets/images/rooms/1.webp" class="room-card" data-lightbox="rooms">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 132 | <img src="assets/images/rooms/1.webp" alt="Стандарт" class="room-card__img" width="800" height="600" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 138 | <a href="assets/images/rooms/2.webp" class="room-card" data-lightbox="rooms">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 139 | <img src="assets/images/rooms/2.webp" alt="Комфорт" class="room-card__img" width="800" height="600" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 145 | <a href="assets/images/rooms/3.webp" class="room-card" data-lightbox="rooms">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 146 | <img src="assets/images/rooms/3.webp" alt="Семейный" class="room-card__img" width="800" height="600" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 152 | <a href="assets/images/rooms/4.webp" class="room-card" data-lightbox="rooms">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 153 | <img src="assets/images/rooms/4.webp" alt="Делюкс" class="room-card__img" width="800" height="600" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 159 | <a href="assets/images/rooms/5.webp" class="room-card" data-lightbox="rooms">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 160 | <img src="assets/images/rooms/5.webp" alt="Лофт" class="room-card__img" width="800" height="600" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 233 | <img src="assets/images/summer/12.webp" alt="Лето в горах Архыза" class="season__hero-img" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 234 | <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/summer/12.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 235 | <source src="assets/videos/summer/Осень.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 255 | <a href="assets/images/summer/13.webp" class="gallery__item" data-lightbox="summer">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 256 | <img src="assets/images/summer/13.webp" alt="Лето" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 258 | <a href="assets/images/summer/14.webp" class="gallery__item" data-lightbox="summer">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 259 | <img src="assets/images/summer/14.webp" alt="Лето" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 261 | <a href="assets/images/summer/15.webp" class="gallery__item" data-lightbox="summer">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 262 | <img src="assets/images/summer/15.webp" alt="Лето" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 264 | <a href="assets/images/summer/16.webp" class="gallery__item" data-lightbox="summer">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 265 | <img src="assets/images/summer/16.webp" alt="Лето" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 271 | <video controls muted preload="metadata" poster="assets/images/summer/12.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 272 | <source src="assets/videos/summer/kupanie.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 277 | <video controls muted preload="metadata" poster="assets/images/summer/19.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 278 | <source src="assets/videos/summer/Chan.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 290 | <img src="assets/images/winter/20.webp" alt="Зима в горах Архыза" class="season__hero-img" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 291 | <video class="season__hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/winter/20.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 292 | <source src="assets/videos/winter/Зима.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 312 | <a href="assets/images/winter/21.webp" class="gallery__item" data-lightbox="winter">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 313 | <img src="assets/images/winter/21.webp" alt="Зима" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 315 | <a href="assets/images/winter/22.webp" class="gallery__item" data-lightbox="winter">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 316 | <img src="assets/images/winter/22.webp" alt="Зима" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 318 | <a href="assets/images/winter/23.webp" class="gallery__item" data-lightbox="winter">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 319 | <img src="assets/images/winter/23.webp" alt="Зима" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 321 | <a href="assets/images/winter/27.webp" class="gallery__item" data-lightbox="winter">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 322 | <img src="assets/images/winter/27.webp" alt="Шале ночью" loading="lazy" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 328 | <video controls preload="metadata" poster="assets/images/winter/29.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 329 | <source src="assets/videos/winter/Утро.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 334 | <video controls preload="metadata" poster="assets/images/winter/20.webp">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 335 | <source src="assets/videos/winter/Снеговик.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 343 | <img src="assets/images/winter/26.webp" alt="Горячий чан" class="bath-block__img" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 411 | poster="assets/images/contacts/route-map.webp"
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 413 | <source src="assets/videos/contacts/route-to-elgusto.mp4" type="video/mp4" />
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 420 | <a href="assets/images/contacts/route-map.webp" data-lightbox="route" class="contacts__route-link">
+C:\Users\Nick\ElGusto_WORKING_BACKUP\public_html\index.html | Строка 423 | src="assets/images/contacts/route-map.webp"

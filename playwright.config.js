@@ -20,7 +20,7 @@ module.exports = defineConfig({
     timeout: 7000,
   },
   use: {
-    baseURL: 'http://127.0.0.1:3000',
+    baseURL: 'http://127.0.0.1:8000',
     actionTimeout: 10000,
     navigationTimeout: 15000,
     trace: 'retain-on-failure',
@@ -29,7 +29,7 @@ module.exports = defineConfig({
   },
   webServer: {
     command: 'npm run start:test',
-    url: 'http://127.0.0.1:3000/health',
+    url: 'http://127.0.0.1:8000/health',
     reuseExistingServer: !process.env.CI,
     timeout: 20000,
   },
