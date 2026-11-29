@@ -2115,6 +2115,15 @@ ul {
   object-position: center top;
 }
 
+/* Правая верхняя фотография — та же высота, что у 28.webp слева: срезаем верх */
+@media (min-width: 1025px) {
+  .about__side--right .about__img:first-child {
+    aspect-ratio: 594 / 793;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+}
+
 
 @media (max-width: 700px) {
   .rooms__grid {
