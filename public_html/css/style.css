@@ -2223,6 +2223,38 @@ ul {
   font-weight: 700;
 }
 
+/* Бассейн: видео раскрывается на весь блок при наведении */
+.service-card:not(.service-card--photo) {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:not(.service-card--photo) .service-card__gallery {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  transition: opacity var(--transition);
+}
+
+.service-card:not(.service-card--photo):hover .service-card__gallery {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.service-card:not(.service-card--photo) .gallery-grid {
+  height: 100%;
+  margin: 0;
+}
+
+.service-card:not(.service-card--photo) .gallery-item {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
 @media (max-width: 700px) {
   .services__grid {
     grid-template-columns: 1fr;

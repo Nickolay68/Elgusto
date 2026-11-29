@@ -216,6 +216,29 @@
     });
   }
 
+  // ===== Карточка «Бассейн с подогревом»: видео включается при наведении =====
+  document
+    .querySelectorAll('.service-card:not(.service-card--photo)')
+    .forEach(function (card) {
+      const video = card.querySelector('.service-card__gallery video');
+
+      if (!video) return;
+
+      card.addEventListener('mouseenter', function () {
+        const playPromise = video.play();
+
+        if (playPromise !== undefined) {
+          playPromise.catch(function () {
+            /* Автозапуск заблокирован — игнорируем */
+          });
+        }
+      });
+
+      card.addEventListener('mouseleave', function () {
+        video.pause();
+      });
+    });
+
   // ===== Плавный скролл к якорям с учётом высоты хедера =====
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
