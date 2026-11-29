@@ -631,7 +631,7 @@ ul {
   object-position: center;
   align-self: start;
   background: transparent;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 
 
@@ -867,6 +867,10 @@ ul {
 
   .about__img {
     border-radius: 10px;
+  }
+
+  .about__img--map {
+    border-radius: 0;
   }
 }
 
