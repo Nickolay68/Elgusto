@@ -15,7 +15,8 @@
     loghouse: { label: 'LOG HOUSE', booking: 'Сруб', price: 12000 },
   };
 
-  var BATH_PRICE = 3000;
+  var BATH_PRICE = 5000;
+  var BATH_HOURS = 2;
   var TELEGRAM_URL = 'https://t.me/elgustoarkhyz';
 
   var MONTHS = [
@@ -33,6 +34,7 @@
   var petState = document.getElementById('calcPetState');
   var nightsNum = document.getElementById('calcNights');
   var nightsWord = document.getElementById('calcNightsWord');
+  var bathSumNode = document.getElementById('calcBathSum');
   var totalNode = document.getElementById('calcTotal');
   var textarea = document.getElementById('calcBookingText');
   var sendButton = document.getElementById('calcSend');
@@ -105,7 +107,8 @@
     parts.push('гостей: ' + guests + '.');
 
     if (bath > 0) {
-      parts.push('Сеансы бани: ' + bath + ' ' + plural(bath, 'сеанс', 'сеанса', 'сеансов') + '.');
+      parts.push('Сеансы бани: ' + bath + ' ' + plural(bath, 'сеанс', 'сеанса', 'сеансов') +
+        ' по ' + BATH_HOURS + ' часа (' + formatMoney(bath * BATH_PRICE) + ' ₽).');
     }
 
     if (pet) {
@@ -130,6 +133,17 @@
 
     var total = nights > 0 ? house.price * nights + bath * BATH_PRICE : 0;
     totalNode.textContent = nights > 0 ? formatMoney(total) : '—';
+
+    if (bathSumNode) {
+      if (bath > 0) {
+        bathSumNode.textContent =
+          bath + ' ' + plural(bath, 'сеанс', 'сеанса', 'сеансов') +
+          ' × ' + BATH_HOURS + ' ч = ' + bath * BATH_HOURS + ' ч · ' +
+          formatMoney(bath * BATH_PRICE) + ' ₽';
+      } else {
+        bathSumNode.textContent = '1 сеанс = ' + BATH_HOURS + ' часа · ' + formatMoney(BATH_PRICE) + ' ₽';
+      }
+    }
 
     petState.textContent = pet ? 'вкл.' : 'выкл.';
 

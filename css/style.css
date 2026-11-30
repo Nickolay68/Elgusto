@@ -2576,6 +2576,14 @@ ul {
   gap: 0.6rem;
 }
 
+.calc__bath-sum {
+  margin: 0;
+  font-size: clamp(0.72rem, 1vw, 0.86rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(238, 240, 212, 0.75);
+}
+
 .calc__step {
   display: flex;
   flex: none;
