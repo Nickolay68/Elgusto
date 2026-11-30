@@ -34,6 +34,17 @@ async function handleUpdate(update) {
   const chatId = message.chat.id;
   const text = message.text;
 
+  // Запоминаем чаты, с которыми бот уже общался (для диагностики chat_id)
+  global.seenChats = global.seenChats || new Map();
+  global.seenChats.set(chatId, {
+    id: chatId,
+    type: message.chat.type,
+    title: message.chat.title || '',
+    username: message.chat.username || '',
+    name: [message.chat.first_name, message.chat.last_name].filter(Boolean).join(' '),
+    lastSeen: new Date().toISOString(),
+  });
+
   // simple in-memory state
   global.userState = global.userState || {};
   const state = global.userState[chatId];

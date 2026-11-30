@@ -250,6 +250,13 @@ app.get('/health', async function (req, res) {
     }
   }
 
+  // Чаты, с которыми бот уже общался: /health?chats=1
+  if (req.query.chats) {
+    payload.telegramChats = global.seenChats
+      ? Array.from(global.seenChats.values())
+      : [];
+  }
+
   res.json(payload);
 });
 
