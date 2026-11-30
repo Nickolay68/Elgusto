@@ -196,14 +196,31 @@ app.post('/api/booking', async function (req, res) {
   }
 });
 
-app.get('/health', function (req, res) {
-  res.json({
+app.get('/health', async function (req, res) {
+  const payload = {
     ok: true,
     service: 'elgusto-landing',
     telegramDryRun: TELEGRAM_DRY_RUN,
     telegramConfigured: Boolean(TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID),
     uptime: process.uptime(),
-  });
+  };
+
+  // Диагностика бота по запросу: /health?check=1
+  if (req.query.check && TELEGRAM_BOT_TOKEN) {
+    try {
+      const response = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`,
+      );
+      const data = await response.json();
+      payload.telegramBot = data.ok
+        ? { ok: true, username: data.result.username }
+        : { ok: false, code: data.error_code, description: data.description };
+    } catch (error) {
+      payload.telegramBot = { ok: false, description: error.message };
+    }
+  }
+
+  res.json(payload);
 });
 
 // Отправка текста заявки из калькулятора в Telegram
@@ -257,6 +274,7 @@ app.post('/api/booking-text', async function (req, res) {
     return res.status(500).json({
       ok: false,
       message: 'Не удалось отправить заявку.',
+      detail: String(error.message || '').slice(0, 300),
     });
   }
 });
