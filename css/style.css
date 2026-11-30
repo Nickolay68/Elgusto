@@ -2174,13 +2174,12 @@ ul {
   line-height: 1.5;
   letter-spacing: 0.01em;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 @media (max-width: 900px) {
   .rooms__note {
     font-size: 0.9rem;
-    white-space: normal;
   }
 }
 
