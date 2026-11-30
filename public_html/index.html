@@ -426,7 +426,7 @@
     </section>
 
     <p class="rooms__note">
-      НЕ ПРИВОЗИТЕ с собой: бокалы, посуду, чайник, фен, тапочки, халаты, полотенца, шампуни и гели для душа. Все это есть в домиках.
+      НЕ ПРИВОЗИТЕ с собой: бокалы, посуду, чайник, фен, тапочки, халаты, полотенца, шампуни, гели для душа. Все это есть в домиках.
     </p>
 
     <!-- ========== УСЛУГИ ========== -->
@@ -455,6 +455,11 @@
         loading="lazy"
       />
     </a>
+
+    <div class="room-card__body">
+      <h3></h3>
+      <p>ДРОВА ВЕНИКИ НАШИ - УДОВОЛЬСТВИЯ ВАШИ</p>
+    </div>
 
     <div class="service-card__body">
       <h3>Баня на дровах</h3>
@@ -712,7 +717,8 @@
 
 </div>
 
-
+      </div>
+    </section>
 
 <!-- ========== КОНТАКТЫ ========== -->
 <section class="section contacts" id="contacts">
@@ -841,79 +847,206 @@
 
     <!-- ========== КАЛЬКУЛЯТОР ========== -->
     <section class="section calc" id="calc">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">Расчёт стоимости</p>
-          <h2 class="section__title">КАЛЬКУЛЯТОР</h2>
-          <p class="section__lead">
-            Выберите домик и даты — покажем примерную стоимость и подготовим текст брони.
-          </p>
-        </div>
+      <div class="calc__bg" aria-hidden="true"></div>
 
+      <div class="calc__wrap">
         <div class="calc__card">
-          <form class="calc__form" id="calcForm" novalidate>
-            <fieldset class="calc__group">
-              <legend class="calc__legend">Домик</legend>
-              <div class="calc__houses" id="calcHouses" role="radiogroup" aria-label="Тип домика">
-                <button type="button" class="calc__house is-active" data-house="standard" role="radio" aria-checked="true">STANDARD</button>
-                <button type="button" class="calc__house" data-house="aframe" role="radio" aria-checked="false">A-FRAME</button>
-                <button type="button" class="calc__house" data-house="barnhouse" role="radio" aria-checked="false">BARN HOUSE</button>
-                <button type="button" class="calc__house" data-house="cubehouse" role="radio" aria-checked="false">CUBE HOUSE</button>
-                <button type="button" class="calc__house" data-house="loghouse" role="radio" aria-checked="false">LOG HOUSE</button>
-              </div>
-            </fieldset>
 
-            <div class="calc__row">
+          <header class="calc__head">
+            <span class="calc__logo" aria-hidden="true">
+              <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 30 14 12l8 11 6-8 10 15" />
+                <path d="M6 30v8M11 30v8M16 30v8" />
+                <path d="M48 38V22M44 38l4-16 4 16" />
+                <path d="M56 38V26M53 38l3-12 3 12" />
+              </svg>
+            </span>
+            <div class="calc__head-text">
+              <h2 class="calc__title">КАЛЬКУЛЯТОР</h2>
+              <p class="calc__subtitle">Расчёт стоимости проживания</p>
+            </div>
+          </header>
+
+          <form class="calc__form" id="calcForm" novalidate>
+
+            <div class="calc__houses" id="calcHouses" role="radiogroup" aria-label="Тип домика">
+              <button type="button" class="calc__house is-active" data-house="standard" role="radio" aria-checked="true">
+                <span class="calc__house-media">
+                  <img src="assets/images/rooms/standard_.webp" alt="" loading="lazy" />
+                  <span class="calc__house-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.2 12 13 4.5" /></svg>
+                  </span>
+                </span>
+                <span class="calc__house-name">STANDARD</span>
+              </button>
+
+              <button type="button" class="calc__house" data-house="aframe" role="radio" aria-checked="false">
+                <span class="calc__house-media">
+                  <img src="assets/images/rooms/A-frame.webp" alt="" loading="lazy" />
+                  <span class="calc__house-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.2 12 13 4.5" /></svg>
+                  </span>
+                </span>
+                <span class="calc__house-name">A-FRAME</span>
+              </button>
+
+              <button type="button" class="calc__house" data-house="barnhouse" role="radio" aria-checked="false">
+                <span class="calc__house-media">
+                  <img src="assets/images/rooms/Барнхаус.webp" alt="" loading="lazy" />
+                  <span class="calc__house-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.2 12 13 4.5" /></svg>
+                  </span>
+                </span>
+                <span class="calc__house-name">BARN HOUSE</span>
+              </button>
+
+              <button type="button" class="calc__house" data-house="cubehouse" role="radio" aria-checked="false">
+                <span class="calc__house-media">
+                  <img src="assets/images/rooms/Cube_House.webp" alt="" loading="lazy" />
+                  <span class="calc__house-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.2 12 13 4.5" /></svg>
+                  </span>
+                </span>
+                <span class="calc__house-name">CUBE HOUSE</span>
+              </button>
+
+              <button type="button" class="calc__house" data-house="loghouse" role="radio" aria-checked="false">
+                <span class="calc__house-media">
+                  <img src="assets/images/rooms/Сруб.webp" alt="" loading="lazy" />
+                  <span class="calc__house-check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.2 12 13 4.5" /></svg>
+                  </span>
+                </span>
+                <span class="calc__house-name">LOG HOUSE</span>
+              </button>
+            </div>
+
+            <div class="calc__row calc__row--dates">
               <label class="calc__field" for="calcCheckin">
-                <span class="calc__label">Календарь заезда</span>
+                <span class="calc__label">
+                  <svg class="calc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </svg>
+                  Заезд
+                </span>
                 <input type="date" class="calc__input" id="calcCheckin" name="checkin" />
               </label>
+
               <label class="calc__field" for="calcCheckout">
-                <span class="calc__label">Календарь выезда</span>
+                <span class="calc__label">
+                  <svg class="calc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </svg>
+                  Выезд
+                </span>
                 <input type="date" class="calc__input" id="calcCheckout" name="checkout" />
               </label>
+
+              <p class="calc__nights">
+                <svg class="calc__icon calc__icon--nights" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.5 14.8A8.6 8.6 0 0 1 9.2 3.5 9 9 0 1 0 20.5 14.8Z" />
+                </svg>
+                <span class="calc__nights-num" id="calcNights">0</span>
+                <span class="calc__nights-word" id="calcNightsWord">ночей</span>
+              </p>
             </div>
 
-            <div class="calc__row">
-              <label class="calc__field" for="calcGuests">
-                <span class="calc__label">Кол-во гостей</span>
-                <input type="number" class="calc__input" id="calcGuests" name="guests" min="1" max="12" step="1" value="2" inputmode="numeric" />
-              </label>
-              <label class="calc__field" for="calcBath">
-                <span class="calc__label">Сеансы бани (кол-во)</span>
-                <input type="number" class="calc__input" id="calcBath" name="bath" min="0" max="10" step="1" value="0" inputmode="numeric" />
-              </label>
+            <div class="calc__row calc__row--counters">
+              <div class="calc__counter-group">
+                <span class="calc__label">
+                  <svg class="calc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3.4" />
+                    <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+                    <path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M18.5 14.2A6.5 6.5 0 0 1 22 20" />
+                  </svg>
+                  Кол-во гостей
+                </span>
+                <div class="calc__counter">
+                  <button type="button" class="calc__step" data-counter="guests" data-delta="-1" aria-label="Меньше гостей">−</button>
+                  <input type="number" class="calc__counter-input" id="calcGuests" name="guests" min="1" max="12" step="1" value="2" inputmode="numeric" />
+                  <button type="button" class="calc__step" data-counter="guests" data-delta="1" aria-label="Больше гостей">+</button>
+                </div>
+              </div>
+
+              <div class="calc__counter-group">
+                <span class="calc__label">
+                  <svg class="calc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v6" />
+                    <path d="M6 21h12l-1.5-9a2.5 2.5 0 0 0-2.5-2h-4a2.5 2.5 0 0 0-2.5 2Z" />
+                  </svg>
+                  Сеансы бани
+                </span>
+                <div class="calc__counter">
+                  <button type="button" class="calc__step" data-counter="bath" data-delta="-1" aria-label="Меньше сеансов">−</button>
+                  <input type="number" class="calc__counter-input" id="calcBath" name="bath" min="0" max="10" step="1" value="0" inputmode="numeric" />
+                  <button type="button" class="calc__step" data-counter="bath" data-delta="1" aria-label="Больше сеансов">+</button>
+                </div>
+              </div>
             </div>
 
-            <label class="calc__toggle" for="calcPet">
-              <input type="checkbox" class="calc__toggle-input" id="calcPet" name="pet" />
-              <span class="calc__toggle-box" aria-hidden="true"></span>
-              <span class="calc__toggle-text">
+            <label class="calc__pet" for="calcPet">
+              <svg class="calc__icon calc__icon--paw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="6" cy="10" rx="2.1" ry="2.7" />
+                <ellipse cx="10.5" cy="6.6" rx="2.1" ry="2.8" />
+                <ellipse cx="15.5" cy="6.6" rx="2.1" ry="2.8" />
+                <ellipse cx="19.2" cy="10.6" rx="2" ry="2.6" />
+                <path d="M12.6 11.6c2.9 0 5.4 2.2 5.4 4.7 0 2-1.7 3.2-3.7 3.2-1 0-1.4-.4-2.3-.4s-1.3.4-2.3.4c-2 0-3.4-1.2-3.4-3.2 0-2.5 2.4-4.7 6.3-4.7Z" />
+              </svg>
+              <span class="calc__pet-text">
                 С собакой или кошкой
-                <small>По договорённости с администратором</small>
+                <small>(договориться с администратором)</small>
               </span>
+              <input type="checkbox" class="calc__pet-input" id="calcPet" name="pet" />
+              <span class="calc__pet-switch" aria-hidden="true"></span>
+              <span class="calc__pet-state" id="calcPetState">выкл.</span>
             </label>
+
           </form>
 
-          <aside class="calc__summary">
-            <p class="calc__summary-title">Цена (примерно)</p>
-            <p class="calc__price">
+          <div class="calc__price-bar">
+            <span class="calc__price-label">
+              <svg class="calc__icon calc__icon--coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="6" rx="7" ry="3" />
+                <path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+                <path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4" />
+              </svg>
+              Цена (примерно):
+            </span>
+            <span class="calc__price">
+              <span class="calc__price-from">от</span>
               <span id="calcTotal">—</span>
               <span class="calc__price-cur">₽</span>
-            </p>
+            </span>
+          </div>
 
-            <ul class="calc__details" id="calcDetails"></ul>
-            <p class="calc__note">Точную стоимость и наличие мест подтвердит администратор.</p>
-
-            <label class="calc__label" for="calcBookingText">Текст брони</label>
-            <textarea class="calc__textarea" id="calcBookingText" rows="5" spellcheck="false"></textarea>
-
-            <div class="calc__actions">
-              <button type="button" class="btn btn--primary calc__submit" id="calcSend">Отправить в Telegram</button>
-              <a class="btn calc__call" href="tel:+79669866622">Позвонить +7 966 986 66 22</a>
+          <div class="calc__booking">
+            <div class="calc__booking-main">
+              <label class="calc__booking-label" for="calcBookingText">
+                <svg class="calc__icon calc__icon--doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 3v5h5M9 13h6M9 17h4" />
+                </svg>
+                Текст брони
+              </label>
+              <textarea class="calc__textarea" id="calcBookingText" rows="4" spellcheck="false"></textarea>
             </div>
-            <p class="calc__status" id="calcStatus" role="status" aria-live="polite"></p>
-          </aside>
+
+            <div class="calc__booking-actions">
+              <button type="button" class="calc__send" id="calcSend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 3 3 10.5l6.6 2.6L12.5 20 21 3Z" />
+                  <path d="M9.6 13.1 21 3" />
+                </svg>
+                <span>Отправить<br />в Telegram</span>
+              </button>
+              <a class="calc__call" href="tel:+79669866622">Позвонить +7 966 986 66 22</a>
+            </div>
+          </div>
+
+          <p class="calc__status" id="calcStatus" role="status" aria-live="polite"></p>
+
         </div>
       </div>
     </section>

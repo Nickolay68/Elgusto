@@ -30,8 +30,10 @@
   var guestsInput = document.getElementById('calcGuests');
   var bathInput = document.getElementById('calcBath');
   var petInput = document.getElementById('calcPet');
+  var petState = document.getElementById('calcPetState');
+  var nightsNum = document.getElementById('calcNights');
+  var nightsWord = document.getElementById('calcNightsWord');
   var totalNode = document.getElementById('calcTotal');
-  var detailsNode = document.getElementById('calcDetails');
   var textarea = document.getElementById('calcBookingText');
   var sendButton = document.getElementById('calcSend');
   var statusNode = document.getElementById('calcStatus');
@@ -86,16 +88,10 @@
     return nights > 0 ? nights : 0;
   }
 
-  function getGuests() {
-    var guests = parseInt(guestsInput.value, 10);
-    if (isNaN(guests) || guests < 1) return 1;
-    return guests;
-  }
-
-  function getBathSessions() {
-    var sessions = parseInt(bathInput.value, 10);
-    if (isNaN(sessions) || sessions < 0) return 0;
-    return sessions;
+  function getNumber(input, min, fallback) {
+    var value = parseInt(input.value, 10);
+    if (isNaN(value) || value < min) return fallback;
+    return value;
   }
 
   function buildBookingText(house, nights, guests, bath, pet) {
@@ -125,46 +121,17 @@
   function update() {
     var house = HOUSES[currentHouse];
     var nights = getNights();
-    var guests = getGuests();
-    var bath = getBathSessions();
+    var guests = getNumber(guestsInput, 1, 1);
+    var bath = getNumber(bathInput, 0, 0);
     var pet = petInput.checked;
 
-    var total = nights > 0 ? house.price * nights + bath * BATH_PRICE : 0;
+    nightsNum.textContent = nights;
+    nightsWord.textContent = plural(nights, 'ночь', 'ночи', 'ночей');
 
+    var total = nights > 0 ? house.price * nights + bath * BATH_PRICE : 0;
     totalNode.textContent = nights > 0 ? formatMoney(total) : '—';
 
-    var details = [];
-
-    if (nights > 0) {
-      details.push([
-        house.label + ' · ' + nights + ' ' + plural(nights, 'ночь', 'ночи', 'ночей'),
-        formatMoney(house.price * nights) + ' ₽',
-      ]);
-    } else {
-      details.push(['Укажите даты заезда и выезда', '']);
-    }
-
-    if (bath > 0) {
-      details.push([
-        'Баня · ' + bath + ' ' + plural(bath, 'сеанс', 'сеанса', 'сеансов'),
-        formatMoney(bath * BATH_PRICE) + ' ₽',
-      ]);
-    }
-
-    details.push(['Гостей', String(guests)]);
-    details.push(['Питомец', pet ? 'по договорённости' : 'нет']);
-
-    detailsNode.innerHTML = '';
-    details.forEach(function (row) {
-      var li = document.createElement('li');
-      var name = document.createElement('span');
-      var value = document.createElement('span');
-      name.textContent = row[0];
-      value.textContent = row[1];
-      li.appendChild(name);
-      li.appendChild(value);
-      detailsNode.appendChild(li);
-    });
+    petState.textContent = pet ? 'вкл.' : 'выкл.';
 
     if (nights > 0) {
       textarea.value = buildBookingText(house, nights, guests, bath, pet);
@@ -198,6 +165,22 @@
   });
 
   petInput.addEventListener('change', update);
+
+  document.querySelectorAll('.calc__step').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var target = button.getAttribute('data-counter') === 'guests' ? guestsInput : bathInput;
+      var min = parseInt(target.getAttribute('min'), 10);
+      var max = parseInt(target.getAttribute('max'), 10);
+      var delta = parseInt(button.getAttribute('data-delta'), 10);
+      var value = parseInt(target.value, 10);
+
+      if (isNaN(value)) value = min;
+
+      var next = Math.min(max, Math.max(min, value + delta));
+      target.value = String(next);
+      update();
+    });
+  });
 
   checkinInput.addEventListener('change', function () {
     if (!checkinInput.value) return;
