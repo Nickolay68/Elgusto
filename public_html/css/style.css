@@ -2164,6 +2164,26 @@ ul {
 }
 
 
+/* Плашка «НЕ ПРИВОЗИТЕ с собой» */
+.rooms__note {
+  margin: 0;
+  padding: 1.1rem 1.5rem;
+  background: var(--color-summer-600);
+  color: #FFFFFF;
+  font-size: clamp(0.78rem, 1.3vw, 1.05rem);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .rooms__note {
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+}
+
 /* Услуги — карточки с фотографиями */
 
 .services__grid {
