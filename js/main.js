@@ -76,158 +76,106 @@
     });
   }
 
- 
-// ===== Lightbox =====
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxVideo = document.getElementById('lightboxVideo');
-const lightboxClose = document.getElementById('lightboxClose');
-const lightboxPrev = document.getElementById('lightboxPrev');
-const lightboxNext = document.getElementById('lightboxNext');
+  // ===== Lightbox =====
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
 
-let galleryItems = [];
-let currentIndex = 0;
+  let galleryItems = [];
+  let currentIndex = 0;
 
-function getGalleryItemsByGroup(group) {
-  return Array.from(document.querySelectorAll('[data-lightbox]')).filter(function (item) {
-    return item.getAttribute('data-lightbox') === group;
-  });
-}
-
-function openLightbox(group, index) {
-  if (!lightbox || (!lightboxImg && !lightboxVideo)) return;
-
-  galleryItems = getGalleryItemsByGroup(group);
-  currentIndex = Math.max(0, index);
-
-  if (galleryItems.length === 0) return;
-
-  updateLightboxImage();
-
-  lightbox.classList.add('is-active');
-  lightbox.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function stopLightboxVideo() {
-  if (!lightboxVideo) return;
-
-  lightboxVideo.pause();
-  lightboxVideo.removeAttribute('src');
-  lightboxVideo.load();
-}
-
-function closeLightbox() {
-  if (!lightbox) return;
-
-  lightbox.classList.remove('is-active');
-  lightbox.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-
-  if (lightboxImg) {
-    lightboxImg.removeAttribute('src');
-    lightboxImg.alt = '';
-    lightboxImg.style.display = 'none';
+  function getGalleryItemsByGroup(group) {
+    return Array.from(document.querySelectorAll('[data-lightbox]')).filter(function (item) {
+      return item.getAttribute('data-lightbox') === group;
+    });
   }
 
-  stopLightboxVideo();
-}
+  function openLightbox(group, index) {
+    if (!lightbox || !lightboxImg) return;
 
-function updateLightboxImage() {
-  if (galleryItems.length === 0) return;
+    galleryItems = getGalleryItemsByGroup(group);
+    currentIndex = Math.max(0, index);
+    updateLightboxImage();
 
-  const item = galleryItems[currentIndex];
-  const href = item.getAttribute('href');
+    lightbox.classList.add('is-active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
 
-  if (!href) return;
+  function closeLightbox() {
+    if (!lightbox) return;
 
-  const isVideo =
-    item.getAttribute('data-type') === 'video' ||
-    /\.(mp4|webm|ogg)(?:[?#]|$)/i.test(href);
+    lightbox.classList.remove('is-active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
 
-  if (isVideo) {
     if (lightboxImg) {
       lightboxImg.removeAttribute('src');
       lightboxImg.alt = '';
-      lightboxImg.style.display = 'none';
     }
+  }
 
-    if (lightboxVideo) {
-      lightboxVideo.style.display = 'block';
-      lightboxVideo.src = href;
-      lightboxVideo.load();
+  function updateLightboxImage() {
+    if (!lightboxImg || galleryItems.length === 0) return;
 
-      const playPromise = lightboxVideo.play();
+    const item = galleryItems[currentIndex];
+    const href = item.getAttribute('href');
 
-      if (playPromise !== undefined) {
-        playPromise.catch(function (error) {
-          console.log('Автозапуск видео не выполнен:', error);
-        });
-      }
-    }
-  } else {
-    stopLightboxVideo();
-
-    if (lightboxVideo) {
-      lightboxVideo.style.display = 'none';
-    }
-
-    if (lightboxImg) {
-      lightboxImg.style.display = 'block';
+    if (href) {
       lightboxImg.src = href;
       lightboxImg.alt = item.querySelector('img')?.alt || '';
     }
   }
-}
 
-function nextImage() {
-  if (galleryItems.length === 0) return;
+  function nextImage() {
+    if (galleryItems.length === 0) return;
 
-  currentIndex = (currentIndex + 1) % galleryItems.length;
-  updateLightboxImage();
-}
+    currentIndex = (currentIndex + 1) % galleryItems.length;
+    updateLightboxImage();
+  }
 
-function prevImage() {
-  if (galleryItems.length === 0) return;
+  function prevImage() {
+    if (galleryItems.length === 0) return;
 
-  currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
-  updateLightboxImage();
-}
+    currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+    updateLightboxImage();
+  }
 
-document.querySelectorAll('[data-lightbox]').forEach(function (el) {
-  el.addEventListener('click', function (e) {
-    e.preventDefault();
+  document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
 
-    const group = el.getAttribute('data-lightbox');
-    const items = getGalleryItemsByGroup(group);
-    const index = items.indexOf(el);
+      const group = el.getAttribute('data-lightbox');
+      const items = getGalleryItemsByGroup(group);
+      const index = items.indexOf(el);
 
-    openLightbox(group, index);
+      openLightbox(group, index);
+    });
   });
-});
 
-if (lightboxClose) {
-  lightboxClose.addEventListener('click', closeLightbox);
-}
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
 
-if (lightboxNext) {
-  lightboxNext.addEventListener('click', nextImage);
-}
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', nextImage);
+  }
 
-if (lightboxPrev) {
-  lightboxPrev.addEventListener('click', prevImage);
-}
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', prevImage);
+  }
 
-if (lightbox) {
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
-}
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
 
-// Управление Escape, стрелками и меню
-
+  // Управление Escape, стрелками и меню
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav && nav.classList.contains('is-open')) {
       closeMenu();
@@ -267,6 +215,29 @@ if (lightbox) {
       videoObserver.observe(v);
     });
   }
+
+  // ===== Карточка «Бассейн с подогревом»: видео включается при наведении =====
+  document
+    .querySelectorAll('.service-card:not(.service-card--photo)')
+    .forEach(function (card) {
+      const video = card.querySelector('.service-card__gallery video');
+
+      if (!video) return;
+
+      card.addEventListener('mouseenter', function () {
+        const playPromise = video.play();
+
+        if (playPromise !== undefined) {
+          playPromise.catch(function () {
+            /* Автозапуск заблокирован — игнорируем */
+          });
+        }
+      });
+
+      card.addEventListener('mouseleave', function () {
+        video.pause();
+      });
+    });
 
   // ===== Плавный скролл к якорям с учётом высоты хедера =====
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
