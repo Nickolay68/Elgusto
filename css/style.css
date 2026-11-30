@@ -2877,6 +2877,12 @@ ul {
   transform: translateY(-1px);
 }
 
+.calc__send:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+}
+
 .calc__call {
   font-size: 0.78rem;
   font-weight: 600;

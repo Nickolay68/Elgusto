@@ -18,7 +18,6 @@
   var BATH_PRICE = 7000;
   var BATH_HOURS = 2;
   var CHAN_PRICE = 5000;
-  var TELEGRAM_URL = 'https://t.me/elgustoarkhyz';
 
   var MONTHS = [
     'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
@@ -287,38 +286,50 @@
     if (statusNode) statusNode.textContent = message;
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-
-    return new Promise(function (resolve, reject) {
-      textarea.select();
-      try {
-        document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
-      } catch (error) {
-        reject(error);
-      }
+  function sendBooking(text) {
+    return fetch('/api/booking-text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text }),
+    }).then(function (response) {
+      return response.json().catch(function () {
+        return { ok: false, message: 'Сервер вернул некорректный ответ.' };
+      }).then(function (data) {
+        if (!response.ok || !data.ok) {
+          throw new Error(data.message || 'Не удалось отправить заявку.');
+        }
+        return data;
+      });
     });
   }
 
   if (sendButton) {
     sendButton.addEventListener('click', function () {
       var text = textarea.value.trim();
-      setStatus('');
-
 
       if (getNights() <= 0) {
         setStatus('Сначала выберите даты заезда и выезда.');
         return;
       }
 
-      copyText(text)
-        .catch(function () {
-          setStatus('Скопируйте текст вручную и отправьте его в Telegram.');
+      if (!getPhoneFromText()) {
+        setStatus('Впишите номер телефона в текст заявки вместо +7 (ххх) ххх хх хх.');
+        textarea.focus();
+        return;
+      }
+
+      sendButton.disabled = true;
+      setStatus('Отправляем заявку…');
+
+      sendBooking(text)
+        .then(function (data) {
+          setStatus(data.message || 'Заявка отправлена.');
+        })
+        .catch(function (error) {
+          setStatus(error.message || 'Не удалось отправить заявку. Позвоните нам: +7 966 986-66-22.');
         })
         .then(function () {
-          window.open(TELEGRAM_URL, '_blank', 'noopener');
+          sendButton.disabled = false;
         });
     });
   }

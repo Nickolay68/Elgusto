@@ -201,8 +201,64 @@ app.get('/health', function (req, res) {
     ok: true,
     service: 'elgusto-landing',
     telegramDryRun: TELEGRAM_DRY_RUN,
+    telegramConfigured: Boolean(TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID),
     uptime: process.uptime(),
   });
+});
+
+// Отправка произвольного текста заявки из калькулятора в Telegram
+app.post('/api/booking-text', async function (req, res) {
+  try {
+    const text = sanitizeBookingText(req.body && req.body.text);
+
+    if (!text) {
+      return res.status(400).json({
+        ok: false,
+        message: 'Текст заявки пуст.',
+      });
+    }
+
+    if (!hasPhone(text)) {
+      return res.status(400).json({
+        ok: false,
+        message: 'Укажите номер телефона в тексте заявки.',
+      });
+    }
+
+    const message = [
+      '<b>Заявка из калькулятора ElGusto</b>',
+      '',
+      escapeHtml(text),
+      '',
+      `<b>Дата:</b> ${escapeHtml(formatDate(new Date().toISOString()))}`,
+    ].join('\n');
+
+    if (TELEGRAM_DRY_RUN) {
+      logger.info('Telegram dry-run enabled');
+      logger.info(message);
+    } else {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+        return res.status(500).json({
+          ok: false,
+          message: 'Telegram-бот не настроен. Проверьте TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.',
+        });
+      }
+
+      await sendTelegramMessageWithRetry(message);
+    }
+
+    return res.json({
+      ok: true,
+      message: TELEGRAM_DRY_RUN ? 'Заявка принята в тестовом режиме.' : 'Заявка отправлена.',
+    });
+  } catch (error) {
+    logger.error({ err: error }, 'Booking text request failed');
+
+    return res.status(500).json({
+      ok: false,
+      message: 'Не удалось отправить заявку. Попробуйте позже или позвоните нам.',
+    });
+  }
 });
 
 // Telegram webhook
@@ -283,6 +339,19 @@ function sanitizeString(value) {
   }
 
   return value.trim().slice(0, 500);
+}
+
+function sanitizeBookingText(value) {
+  if (typeof value !== 'string') {
+    return '';
+  }
+
+  return value.replace(/\r\n/g, '\n').trim().slice(0, 3500);
+}
+
+function hasPhone(text) {
+  const digits = String(text).replace(/\D/g, '');
+  return digits.length >= 11;
 }
 
 function isValidPhone(phone) {
