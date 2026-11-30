@@ -16,15 +16,17 @@ async function sendMessage(chatId, text, keyboard = null) {
   });
 }
 
-function mainKeyboard() {
-  return {
-    keyboard: [
-      ['📅 Свободные даты', '🏡 Домики'],
-      ['♨️ Баня и чан', '📞 Забронировать'],
-      ['💬 Вопрос'],
-    ],
-    resize_keyboard: true,
-  };
+// Убирает постоянную клавиатуру из чата
+function hideKeyboard() {
+  return { remove_keyboard: true };
+}
+
+function normalize(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 async function handleUpdate(update) {
@@ -49,53 +51,54 @@ async function handleUpdate(update) {
   global.userState = global.userState || {};
   const state = global.userState[chatId];
 
-  if (text === '/start') {
+  if (text === '/start' || text === '/menu' || text === '/help') {
     return sendMessage(
       chatId,
-      'Добро пожаловать в ElGusto 🏔️\nВыберите, что вас интересует:',
-      mainKeyboard()
+      'Добро пожаловать в ElGusto 🏔️\n\n' +
+        'Напишите одно из слов:\n' +
+        '• Домики — варианты и цены\n' +
+        '• Баня — баня и чан\n' +
+        '• Даты — свободные даты\n' +
+        '• Забронировать — оставить заявку\n' +
+        '• Вопрос — задать вопрос',
+      hideKeyboard()
     );
   }
 
-  if (text === '🏡 Домики') {
+  const key = normalize(text);
+
+  if (key.indexOf('домик') !== -1) {
     return sendMessage(
       chatId,
       'Доступные варианты:\n\nСтандарт — 6000 ₽\nАфрейм — 15000 ₽\nБарнхаус — 13000 ₽\nБаус — 13000 ₽'
     );
   }
 
-  if (text === '♨️ Баня и чан') {
+  if (key.indexOf('бан') !== -1 || key.indexOf('чан') !== -1) {
     return sendMessage(
       chatId,
       'Баня на дровах и горячий чан под открытым небом — идеальный способ расслабиться после дороги или прогулки.'
     );
   }
 
-  if (text === '📅 Свободные даты') {
+  if (key.indexOf('дат') !== -1) {
     return sendMessage(
       chatId,
       'Напишите желаемые даты — подскажем, что свободно.'
     );
   }
 
-  if (text === '📞 Забронировать') {
+  if (key.indexOf('брон') !== -1) {
     global.userState[chatId] = { step: 'choose_room' };
     return sendMessage(
       chatId,
-      'Выберите домик:',
-      {
-        keyboard: [
-          ['Стандарт — 6000 ₽'],
-          ['Афрейм — 15000 ₽'],
-          ['Барнхаус — 13000 ₽'],
-          ['Баус — 13000 ₽'],
-        ],
-        resize_keyboard: true,
-      }
+      'Выберите домик:\n\nСтандарт — 6000 ₽\nАфрейм — 15000 ₽\nБарнхаус — 13000 ₽\nБаус — 13000 ₽\n\n' +
+        'Или напишите название домика.',
+      hideKeyboard()
     );
   }
 
-  if (text === '💬 Вопрос') {
+  if (key.indexOf('вопрос') !== -1) {
     return sendMessage(chatId, 'Задайте ваш вопрос — ответим как можно быстрее.');
   }
 
@@ -122,12 +125,16 @@ async function handleUpdate(update) {
     return sendMessage(
       chatId,
       'Спасибо! Мы скоро свяжемся с вами ✅',
-      mainKeyboard()
+      hideKeyboard()
     );
   }
 
   // fallback
-  return sendMessage(chatId, 'Напишите /start чтобы открыть меню');
+  return sendMessage(
+    chatId,
+    'Напишите /start, чтобы увидеть список команд.',
+    hideKeyboard()
+  );
 }
 
 module.exports = { handleUpdate };
