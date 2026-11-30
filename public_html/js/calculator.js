@@ -301,8 +301,19 @@
     });
   }
 
+  // База API: при открытии с диска (file://) шлём на рабочий сайт
+  function apiBase() {
+    var origin = window.location.origin;
+
+    if (!origin || origin === 'null' || origin.indexOf('file:') === 0) {
+      return 'https://elgusto-xm6c.onrender.com';
+    }
+
+    return origin;
+  }
+
   function sendBooking(text) {
-    return fetch('/api/booking-text', {
+    return fetch(apiBase() + '/api/booking-text', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: text }),
@@ -322,7 +333,7 @@
   // url обязателен, иначе Telegram перебрасывает на telegram.org.
   function shareToTelegram(text) {
     var url = 'https://t.me/share/url?url=' +
-      encodeURIComponent(window.location.origin) +
+      encodeURIComponent(apiBase()) +
       '&text=' + encodeURIComponent(text);
 
     copyText(text).catch(function () {});
