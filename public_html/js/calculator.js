@@ -33,7 +33,6 @@
   var bathInput = document.getElementById('calcBath');
   var petInput = document.getElementById('calcPet');
   var petState = document.getElementById('calcPetState');
-  var phoneInput = document.getElementById('calcPhone');
   var nightsNum = document.getElementById('calcNights');
   var nightsWord = document.getElementById('calcNightsWord');
   var bathSumNode = document.getElementById('calcBathSum');
@@ -117,9 +116,14 @@
     return out;
   }
 
-  function getPhoneDigits() {
-    if (!phoneInput) return '';
-    return phoneInput.value.replace(/\D/g, '');
+  // Номер, который гость вписал в текст брони вместо заглушки
+  function getPhoneFromText() {
+    if (!textarea) return '';
+
+    var match = findPhoneInText();
+    if (!match) return '';
+
+    return '7' + match[1] + match[2] + match[3] + match[4];
   }
 
   function buildBookingText(house, nights, guests, bath, pet, phoneDigits) {
@@ -183,7 +187,7 @@
     petState.textContent = pet ? 'вкл.' : 'выкл.';
 
     if (nights > 0) {
-      textarea.value = buildBookingText(house, nights, guests, bath, pet, getPhoneDigits());
+      textarea.value = buildBookingText(house, nights, guests, bath, pet, getPhoneFromText());
     } else {
       textarea.value = 'Выберите даты заезда и выезда, чтобы получить текст брони.';
     }
@@ -215,24 +219,39 @@
 
   petInput.addEventListener('change', update);
 
-  if (phoneInput) {
-    phoneInput.addEventListener('input', function () {
-      phoneInput.value = formatPhone(getPhoneDigits());
-      update();
-    });
+  // При клике в текст брони выделяем заглушку телефона,
+  // чтобы гость сразу вписал свой номер поверх неё
+  var PHONE_STUB = '+7 (ххх) ххх хх хх';
 
-    phoneInput.addEventListener('keydown', function (event) {
-      if (event.key !== 'Backspace') return;
-      if (phoneInput.selectionStart !== phoneInput.selectionEnd) return;
-
-      var digits = getPhoneDigits();
-      if (!digits) return;
-
-      event.preventDefault();
-      phoneInput.value = formatPhone(digits.slice(0, -1));
-      update();
-    });
+  function findPhoneInText() {
+    return textarea.value.match(/(?:\+7[\s(]*|8[\s(]*)?(\d{3})[)\s-]*(\d{3})[\s-]*(\d{2})[\s-]*(\d{2})(?!\d)/);
   }
+
+  textarea.addEventListener('focus', function () {
+    setTimeout(function () {
+      var start = textarea.value.indexOf(PHONE_STUB);
+      if (start === -1) return;
+
+      var pos = textarea.selectionStart;
+      if (pos >= start && pos <= start + PHONE_STUB.length) {
+        textarea.setSelectionRange(start, start + PHONE_STUB.length);
+      }
+    }, 0);
+  });
+
+  // Приводим вписанный номер к виду +7 (999) 999-99-99
+  textarea.addEventListener('blur', function () {
+    var match = findPhoneInText();
+    if (!match) return;
+
+    var formatted = formatPhone('7' + match[1] + match[2] + match[3] + match[4]);
+    if (match[0] === formatted) return;
+
+    textarea.value =
+      textarea.value.slice(0, match.index) +
+      formatted +
+      textarea.value.slice(match.index + match[0].length);
+  });
 
   document.querySelectorAll('.calc__step').forEach(function (button) {
     button.addEventListener('click', function () {
