@@ -286,21 +286,25 @@
     if (statusNode) statusNode.textContent = message;
   }
 
-  function sendBooking(text) {
-    return fetch('/api/booking-text', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: text }),
-    }).then(function (response) {
-      return response.json().catch(function () {
-        return { ok: false, message: 'Сервер вернул некорректный ответ.' };
-      }).then(function (data) {
-        if (!response.ok || !data.ok) {
-          throw new Error(data.message || 'Не удалось отправить заявку.');
-        }
-        return data;
-      });
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+
+    return new Promise(function (resolve, reject) {
+      textarea.select();
+      try {
+        document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
+      } catch (error) {
+        reject(error);
+      }
     });
+  }
+
+  // Открывает Telegram с уже подставленным текстом заявки
+  function openTelegram(text) {
+    var url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
   }
 
   if (sendButton) {
@@ -318,18 +322,15 @@
         return;
       }
 
-      sendButton.disabled = true;
-      setStatus('Отправляем заявку…');
-
-      sendBooking(text)
-        .then(function (data) {
-          setStatus(data.message || 'Заявка отправлена.');
+      copyText(text)
+        .then(function () {
+          setStatus('Текст скопирован. В Telegram останется вставить его в поле сообщения.');
         })
-        .catch(function (error) {
-          setStatus(error.message || 'Не удалось отправить заявку. Позвоните нам: +7 966 986-66-22.');
+        .catch(function () {
+          setStatus('Скопируйте текст вручную и вставьте его в поле сообщения Telegram.');
         })
         .then(function () {
-          sendButton.disabled = false;
+          openTelegram(text);
         });
     });
   }
