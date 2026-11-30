@@ -423,6 +423,85 @@
       </div>
     </section>
 
+    <!-- ========== КАЛЬКУЛЯТОР ========== -->
+    <section class="section calc" id="calc">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Расчёт стоимости</p>
+          <h2 class="section__title">КАЛЬКУЛЯТОР</h2>
+          <p class="section__lead">
+            Выберите домик и даты — покажем примерную стоимость и подготовим текст брони.
+          </p>
+        </div>
+
+        <div class="calc__card">
+          <form class="calc__form" id="calcForm" novalidate>
+            <fieldset class="calc__group">
+              <legend class="calc__legend">Домик</legend>
+              <div class="calc__houses" id="calcHouses" role="radiogroup" aria-label="Тип домика">
+                <button type="button" class="calc__house is-active" data-house="standard" role="radio" aria-checked="true">STANDARD</button>
+                <button type="button" class="calc__house" data-house="aframe" role="radio" aria-checked="false">A-FRAME</button>
+                <button type="button" class="calc__house" data-house="barnhouse" role="radio" aria-checked="false">BARN HOUSE</button>
+                <button type="button" class="calc__house" data-house="cubehouse" role="radio" aria-checked="false">CUBE HOUSE</button>
+                <button type="button" class="calc__house" data-house="loghouse" role="radio" aria-checked="false">LOG HOUSE</button>
+              </div>
+            </fieldset>
+
+            <div class="calc__row">
+              <label class="calc__field" for="calcCheckin">
+                <span class="calc__label">Календарь заезда</span>
+                <input type="date" class="calc__input" id="calcCheckin" name="checkin" />
+              </label>
+              <label class="calc__field" for="calcCheckout">
+                <span class="calc__label">Календарь выезда</span>
+                <input type="date" class="calc__input" id="calcCheckout" name="checkout" />
+              </label>
+            </div>
+
+            <div class="calc__row">
+              <label class="calc__field" for="calcGuests">
+                <span class="calc__label">Кол-во гостей</span>
+                <input type="number" class="calc__input" id="calcGuests" name="guests" min="1" max="12" step="1" value="2" inputmode="numeric" />
+              </label>
+              <label class="calc__field" for="calcBath">
+                <span class="calc__label">Сеансы бани (кол-во)</span>
+                <input type="number" class="calc__input" id="calcBath" name="bath" min="0" max="10" step="1" value="0" inputmode="numeric" />
+              </label>
+            </div>
+
+            <label class="calc__toggle" for="calcPet">
+              <input type="checkbox" class="calc__toggle-input" id="calcPet" name="pet" />
+              <span class="calc__toggle-box" aria-hidden="true"></span>
+              <span class="calc__toggle-text">
+                С собакой или кошкой
+                <small>По договорённости с администратором</small>
+              </span>
+            </label>
+          </form>
+
+          <aside class="calc__summary">
+            <p class="calc__summary-title">Цена (примерно)</p>
+            <p class="calc__price">
+              <span id="calcTotal">—</span>
+              <span class="calc__price-cur">₽</span>
+            </p>
+
+            <ul class="calc__details" id="calcDetails"></ul>
+            <p class="calc__note">Точную стоимость и наличие мест подтвердит администратор.</p>
+
+            <label class="calc__label" for="calcBookingText">Текст брони</label>
+            <textarea class="calc__textarea" id="calcBookingText" rows="5" spellcheck="false"></textarea>
+
+            <div class="calc__actions">
+              <button type="button" class="btn btn--primary calc__submit" id="calcSend">Отправить в Telegram</button>
+              <a class="btn calc__call" href="tel:+79669866622">Позвонить +7 966 986 66 22</a>
+            </div>
+            <p class="calc__status" id="calcStatus" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== УСЛУГИ ========== -->
     <section class="section services" id="services">
       <div class="container">
@@ -1050,5 +1129,6 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script src="js/calculator.js"></script>
 </body>
 </html>

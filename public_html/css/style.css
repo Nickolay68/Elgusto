@@ -2281,6 +2281,321 @@ ul {
 
 
 /* =========================================
+   КАЛЬКУЛЯТОР СТОИМОСТИ
+   ========================================= */
+
+.calc {
+  background: var(--color-cream-50);
+  color: var(--color-wood-800);
+}
+
+.calc .section__title {
+  color: var(--color-wood-800);
+}
+
+.calc .section__lead {
+  color: var(--color-text-muted-dark);
+}
+
+.calc__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid rgba(42, 24, 16, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.calc__group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.calc__legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(42, 24, 16, 0.55);
+}
+
+.calc__houses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calc__house {
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-wood-800);
+  background: var(--color-cream-50);
+  border: 1px solid rgba(42, 24, 16, 0.15);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.calc__house:hover {
+  border-color: var(--color-sunset-500);
+  color: var(--color-wood-900);
+}
+
+.calc__house.is-active {
+  color: var(--color-cream-50);
+  background: var(--color-wood-800);
+  border-color: var(--color-wood-800);
+}
+
+.calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.calc__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(42, 24, 16, 0.55);
+}
+
+.calc__input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-wood-800);
+  background: var(--color-cream-50);
+  border: 1px solid rgba(42, 24, 16, 0.15);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.calc__input:focus {
+  outline: none;
+  border-color: var(--color-sunset-500);
+  box-shadow: 0 0 0 3px rgba(232, 168, 92, 0.25);
+}
+
+.calc__toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  cursor: pointer;
+}
+
+.calc__toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.calc__toggle-box {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: rgba(42, 24, 16, 0.2);
+  transition: background var(--transition);
+}
+
+.calc__toggle-box::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--transition);
+}
+
+.calc__toggle-input:checked + .calc__toggle-box {
+  background: var(--color-sunset-500);
+}
+
+.calc__toggle-input:checked + .calc__toggle-box::after {
+  transform: translateX(20px);
+}
+
+.calc__toggle-input:focus-visible + .calc__toggle-box {
+  outline: 2px solid var(--color-sunset-500);
+  outline-offset: 2px;
+}
+
+.calc__toggle-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(42, 24, 16, 0.8);
+}
+
+.calc__toggle-text small {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(42, 24, 16, 0.55);
+}
+
+.calc__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  color: var(--color-cream-100);
+  background: linear-gradient(180deg, #26392f 0%, #344a3b 48%, #293d32 100%);
+  border-radius: var(--radius-md);
+}
+
+.calc__summary-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 234, 0.7);
+}
+
+.calc__price {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1;
+  color: var(--color-cream-50);
+}
+
+.calc__price-cur {
+  font-size: 0.5em;
+  color: var(--color-sunset-400);
+}
+
+.calc__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  color: rgba(245, 241, 234, 0.85);
+}
+
+.calc__details li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed rgba(245, 241, 234, 0.15);
+}
+
+.calc__details li span:last-child {
+  color: var(--color-sunset-400);
+  white-space: nowrap;
+}
+
+.calc__note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(245, 241, 234, 0.6);
+}
+
+.calc__summary .calc__label {
+  margin-top: 0.5rem;
+  color: rgba(245, 241, 234, 0.7);
+}
+
+.calc__textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-cream-100);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(245, 241, 234, 0.2);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.calc__textarea:focus {
+  outline: none;
+  border-color: var(--color-sunset-500);
+  box-shadow: 0 0 0 3px rgba(232, 168, 92, 0.25);
+}
+
+.calc__actions {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.calc__submit {
+  width: 100%;
+}
+
+.calc__call {
+  width: 100%;
+  color: var(--color-cream-100);
+  border-color: rgba(245, 241, 234, 0.45);
+}
+
+.calc__call:hover {
+  color: var(--color-wood-900);
+  background: var(--color-cream-100);
+  border-color: var(--color-cream-100);
+}
+
+.calc__status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-sunset-400);
+}
+
+@media (max-width: 900px) {
+  .calc__card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .calc__summary {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .calc__row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc__house {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
+}
+
+/* =========================================
    КОНТАКТЫ — УВЕЛИЧЕННАЯ КОМПОЗИЦИЯ
    ========================================= */
 
