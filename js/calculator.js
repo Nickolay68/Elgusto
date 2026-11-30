@@ -218,6 +218,8 @@
   if (sendButton) {
     sendButton.addEventListener('click', function () {
       var text = textarea.value.trim();
+      setStatus('');
+
 
       if (getNights() <= 0) {
         setStatus('Сначала выберите даты заезда и выезда.');
@@ -225,9 +227,6 @@
       }
 
       copyText(text)
-        .then(function () {
-          setStatus('Текст скопирован. Вставьте его в чат Telegram.');
-        })
         .catch(function () {
           setStatus('Скопируйте текст вручную и отправьте его в Telegram.');
         })
