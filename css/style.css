@@ -2495,6 +2495,11 @@ ul {
   min-width: 0;
 }
 
+.calc__field--phone {
+  flex: 0 1 340px;
+  max-width: 340px;
+}
+
 .calc__label {
   display: inline-flex;
   align-items: center;
@@ -2533,6 +2538,15 @@ ul {
 .calc__input::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.7;
+}
+
+.calc__input[type="tel"] {
+  cursor: text;
+}
+
+.calc__input::placeholder {
+  font-weight: 500;
+  color: rgba(30, 59, 35, 0.42);
 }
 
 .calc__nights {
@@ -2945,6 +2959,10 @@ ul {
   .calc__field,
   .calc__counter-group {
     flex: 1 1 100%;
+  }
+
+  .calc__field--phone {
+    max-width: none;
   }
 
   .calc__price-bar {

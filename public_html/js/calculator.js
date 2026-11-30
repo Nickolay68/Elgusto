@@ -33,6 +33,7 @@
   var bathInput = document.getElementById('calcBath');
   var petInput = document.getElementById('calcPet');
   var petState = document.getElementById('calcPetState');
+  var phoneInput = document.getElementById('calcPhone');
   var nightsNum = document.getElementById('calcNights');
   var nightsWord = document.getElementById('calcNightsWord');
   var bathSumNode = document.getElementById('calcBathSum');
@@ -98,7 +99,30 @@
     return value;
   }
 
-  function buildBookingText(house, nights, guests, bath, pet) {
+  function formatPhone(digits) {
+    if (!digits) return '';
+
+    if (digits.charAt(0) === '8') digits = '7' + digits.slice(1);
+    if (digits.charAt(0) !== '7') digits = '7' + digits;
+
+    var rest = digits.slice(1, 11);
+    var out = '+7';
+
+    if (rest.length > 0) out += ' (' + rest.slice(0, 3);
+    if (rest.length >= 3) out += ')';
+    if (rest.length > 3) out += ' ' + rest.slice(3, 6);
+    if (rest.length > 6) out += '-' + rest.slice(6, 8);
+    if (rest.length > 8) out += '-' + rest.slice(8, 10);
+
+    return out;
+  }
+
+  function getPhoneDigits() {
+    if (!phoneInput) return '';
+    return phoneInput.value.replace(/\D/g, '');
+  }
+
+  function buildBookingText(house, nights, guests, bath, pet, phoneDigits) {
     var from = parseInputDate(checkinInput.value);
     var to = parseInputDate(checkoutInput.value);
     var parts = [];
@@ -118,7 +142,12 @@
     }
 
     parts.push('Подскажите, есть ли свободные места и какая итоговая стоимость?');
-    parts.push('Мой +7 (ххх) ххх хх хх');
+
+    if (phoneDigits && phoneDigits.length === 11) {
+      parts.push('Мой ' + formatPhone(phoneDigits) + '.');
+    } else {
+      parts.push('Мой +7 (ххх) ххх хх хх');
+    }
 
     return parts.join(' ');
   }
@@ -154,7 +183,7 @@
     petState.textContent = pet ? 'вкл.' : 'выкл.';
 
     if (nights > 0) {
-      textarea.value = buildBookingText(house, nights, guests, bath, pet);
+      textarea.value = buildBookingText(house, nights, guests, bath, pet, getPhoneDigits());
     } else {
       textarea.value = 'Выберите даты заезда и выезда, чтобы получить текст брони.';
     }
@@ -185,6 +214,25 @@
   });
 
   petInput.addEventListener('change', update);
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function () {
+      phoneInput.value = formatPhone(getPhoneDigits());
+      update();
+    });
+
+    phoneInput.addEventListener('keydown', function (event) {
+      if (event.key !== 'Backspace') return;
+      if (phoneInput.selectionStart !== phoneInput.selectionEnd) return;
+
+      var digits = getPhoneDigits();
+      if (!digits) return;
+
+      event.preventDefault();
+      phoneInput.value = formatPhone(digits.slice(0, -1));
+      update();
+    });
+  }
 
   document.querySelectorAll('.calc__step').forEach(function (button) {
     button.addEventListener('click', function () {
