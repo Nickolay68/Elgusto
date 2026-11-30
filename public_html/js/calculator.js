@@ -301,9 +301,31 @@
     });
   }
 
-  // Открывает Telegram с уже подставленным текстом заявки
-  function openTelegram(text) {
-    var url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(text);
+  function sendBooking(text) {
+    return fetch('/api/booking-text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text }),
+    }).then(function (response) {
+      return response.json().catch(function () {
+        return { ok: false, message: 'Сервер вернул некорректный ответ.' };
+      }).then(function (data) {
+        if (!response.ok || !data.ok) {
+          throw new Error(data.message || 'Не удалось отправить заявку.');
+        }
+        return data;
+      });
+    });
+  }
+
+  // Резервный вариант: копируем текст и открываем окно «Поделиться» Telegram.
+  // url обязателен, иначе Telegram перебрасывает на telegram.org.
+  function shareToTelegram(text) {
+    var url = 'https://t.me/share/url?url=' +
+      encodeURIComponent(window.location.origin) +
+      '&text=' + encodeURIComponent(text);
+
+    copyText(text).catch(function () {});
     window.open(url, '_blank', 'noopener');
   }
 
@@ -322,15 +344,19 @@
         return;
       }
 
-      copyText(text)
-        .then(function () {
-          setStatus('Текст скопирован. В Telegram останется вставить его в поле сообщения.');
+      sendButton.disabled = true;
+      setStatus('Отправляем заявку…');
+
+      sendBooking(text)
+        .then(function (data) {
+          setStatus(data.message || 'Заявка отправлена.');
         })
         .catch(function () {
-          setStatus('Скопируйте текст вручную и вставьте его в поле сообщения Telegram.');
+          setStatus('Не удалось отправить с сайта — открыли Telegram, вставьте текст в поле сообщения.');
+          shareToTelegram(text);
         })
         .then(function () {
-          openTelegram(text);
+          sendButton.disabled = false;
         });
     });
   }
