@@ -220,6 +220,36 @@ app.get('/health', async function (req, res) {
     }
   }
 
+  // Список чатов, которые бот уже видел: /health?updates=1
+  if (req.query.updates && TELEGRAM_BOT_TOKEN) {
+    try {
+      const response = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?limit=100`,
+      );
+      const data = await response.json();
+
+      payload.telegramChats = data.ok
+        ? Array.from(
+            new Map(
+              (data.result || [])
+                .map((update) => update.message || update.channel_post)
+                .filter(Boolean)
+                .map((message) => [message.chat.id, {
+                  id: message.chat.id,
+                  type: message.chat.type,
+                  title: message.chat.title || '',
+                  username: message.chat.username || '',
+                  name: [message.chat.first_name, message.chat.last_name]
+                    .filter(Boolean).join(' '),
+                }]),
+            ).values(),
+          )
+        : { ok: false, description: data.description };
+    } catch (error) {
+      payload.telegramChats = { ok: false, description: error.message };
+    }
+  }
+
   res.json(payload);
 });
 
