@@ -202,6 +202,7 @@ app.get('/health', async function (req, res) {
     service: 'elgusto-landing',
     telegramDryRun: TELEGRAM_DRY_RUN,
     telegramConfigured: Boolean(TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID),
+    telegramChatIdHint: maskId(TELEGRAM_CHAT_ID),
     uptime: process.uptime(),
   };
 
@@ -388,6 +389,13 @@ function validateBooking(booking) {
   // budget removed
 
   return errors;
+}
+
+// Маскирует id: показывает длину и последние 2 символа
+function maskId(value) {
+  const id = String(value || '');
+  if (!id) return '';
+  return id.length + ':' + '*'.repeat(Math.max(0, id.length - 2)) + id.slice(-2);
 }
 
 function sanitizeString(value) {
