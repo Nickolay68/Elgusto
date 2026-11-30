@@ -2959,6 +2959,13 @@ ul {
   margin-left: calc(50% - 50vw);
   padding: 75px 0 85px;
   box-sizing: border-box;
+  background: linear-gradient(
+    180deg,
+    #26392F 0%,
+    #344A3B 48%,
+    #293D32 100%
+  );
+  color: var(--color-cream-100);
 }
 
 .contacts__inner {
