@@ -2483,6 +2483,10 @@ ul {
   align-items: flex-end;
 }
 
+.calc__row--counters {
+  align-items: flex-start;
+}
+
 .calc__field {
   display: flex;
   flex: 1 1 200px;
@@ -2582,6 +2586,18 @@ ul {
   font-weight: 500;
   line-height: 1.4;
   color: rgba(238, 240, 212, 0.75);
+}
+
+.calc__price-tag {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.45rem 1rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1e3b23;
+  background: #f2f1d8;
+  border-radius: 10px;
 }
 
 .calc__step {

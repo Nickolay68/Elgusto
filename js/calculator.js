@@ -17,6 +17,7 @@
 
   var BATH_PRICE = 7000;
   var BATH_HOURS = 2;
+  var CHAN_PRICE = 5000;
   var TELEGRAM_URL = 'https://t.me/elgustoarkhyz';
 
   var MONTHS = [
@@ -35,6 +36,7 @@
   var nightsNum = document.getElementById('calcNights');
   var nightsWord = document.getElementById('calcNightsWord');
   var bathSumNode = document.getElementById('calcBathSum');
+  var chanPriceNode = document.getElementById('calcChanPrice');
   var totalNode = document.getElementById('calcTotal');
   var textarea = document.getElementById('calcBookingText');
   var sendButton = document.getElementById('calcSend');
@@ -143,6 +145,10 @@
       } else {
         bathSumNode.textContent = '1 сеанс = ' + BATH_HOURS + ' часа · ' + formatMoney(BATH_PRICE) + ' ₽';
       }
+    }
+
+    if (chanPriceNode) {
+      chanPriceNode.textContent = formatMoney(CHAN_PRICE) + ' ₽';
     }
 
     petState.textContent = pet ? 'вкл.' : 'выкл.';
