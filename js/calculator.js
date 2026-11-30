@@ -15,7 +15,7 @@
     loghouse: { label: 'LOG HOUSE', booking: 'Сруб', price: 12000 },
   };
 
-  var BATH_PRICE = 5000;
+  var BATH_PRICE = 7000;
   var BATH_HOURS = 2;
   var TELEGRAM_URL = 'https://t.me/elgustoarkhyz';
 
