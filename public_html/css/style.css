@@ -2902,19 +2902,6 @@ ul {
   transform: none;
 }
 
-.calc__call {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #2f6b34;
-  text-align: center;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.calc__call:hover {
-  color: #1e3b23;
-}
-
 .calc__status {
   min-height: 1.1em;
   margin-top: 0.6rem;
