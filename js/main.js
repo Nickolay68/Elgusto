@@ -457,10 +457,9 @@
 })();
 
 /* ========== ПОГОДА: ФОЛБЭК ДЛЯ IFRAME GISMETEO ==========
-   Gismeteo отдаёт X-Frame-Options: SAMEORIGIN, поэтому в iframe
-   на стороннем домене часто показывается пустая страница без
-   события 'error'. Ждём 6 секунд: если iframe не загрузился —
-   показываем текстовый fallback с кнопкой «Открыть на Gismeteo».
+   Показываем текстовый фолбэк с кнопкой «Открыть на Gismeteo»
+   только если iframe действительно не загрузился: не пришло
+   событие 'load' и нет сообщений от фрейма.
    ============================================================ */
 (function initWeatherFallback() {
   const frame = document.querySelector('.weather__iframe');
@@ -473,19 +472,26 @@
     resolved = true;
     fallback.hidden = false;
   };
+  const markLoaded = () => {
+    resolved = true;
+    fallback.hidden = true;
+  };
+
+  // Основной признак успешной загрузки — событие load у iframe.
+  frame.addEventListener('load', markLoaded);
 
   // На случай, когда Gismeteo всё-таки шлёт событие ошибки.
   frame.addEventListener('error', showFallback, { once: true });
 
-  // Страховка: если за 6 секунд ничего не произошло, считаем фрейм
-  // заблокированным и показываем fallback.
-  setTimeout(showFallback, 6000);
+  // Страховка: если за 15 секунд фрейм так и не загрузился,
+  // считаем его заблокированным и показываем фолбэк.
+  setTimeout(showFallback, 15000);
 
-  // Если Gismeteo поддерживает window.postMessage, отменим fallback
-  // при получении любого сообщения от iframe.
+  // Если Gismeteo присылает сообщения через postMessage,
+  // это тоже подтверждает, что фрейм живой.
   window.addEventListener('message', (event) => {
     if (event && event.source === frame.contentWindow) {
-      resolved = true;
+      markLoaded();
     }
   });
 })();
