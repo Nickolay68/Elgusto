@@ -3075,7 +3075,7 @@ ul {
   padding: 2rem;
   background: rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-md);
-  width: 50%;
+  width: 100%;
 }
 
 .contacts__directions h3 {
