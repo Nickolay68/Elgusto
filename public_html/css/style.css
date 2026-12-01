@@ -1249,6 +1249,15 @@ ul {
   margin: 0 auto;
 }
 
+/* В видео секции «Лето» нет полноэкранного режима
+   и звука — прячем кнопку на весь экран в WebKit */
+
+.videos video::-webkit-media-controls-fullscreen-button,
+.videos video::-webkit-media-controls-volume-slider,
+.videos video::-webkit-media-controls-mute-button {
+  display: none !important;
+}
+
 .video-block__caption {
   margin-top: 0.8rem;
   font-size: 0.95rem;
