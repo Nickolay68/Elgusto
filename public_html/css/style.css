@@ -3299,6 +3299,35 @@ ul {
   opacity: 0.5;
 }
 
+/* Кнопка на Gismeteo внизу карточки */
+
+.wx-card__btn {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(0.8rem, 1.6vw, 1.2rem);
+  padding: 0.6rem 1.3rem;
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #172e1d;
+  background: #a9d94c;
+  border: 1px solid #a9d94c;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.wx-card__btn:hover {
+  background: #bce763;
+  border-color: #bce763;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(169, 217, 76, 0.3);
+}
+
 /* На широких экранах карточка встаёт рядом с видео
    и держит пропорцию золотого сечения */
 
@@ -3308,7 +3337,7 @@ ul {
     width: 100%;
     aspect-ratio: 1 / 1.618;
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto 1fr;
+    grid-template-rows: auto 1fr auto 1fr auto;
     justify-items: center;
     gap: clamp(0.7rem, 1.2vw, 1.1rem);
     padding: clamp(1.2rem, 1.8vw, 1.9rem) clamp(1rem, 1.6vw, 1.5rem);
