@@ -757,6 +757,55 @@
           </p>
         </div>
 
+        <!-- Погода в Архызе: температура и давление -->
+        <div class="wx-card" id="wxCard" aria-label="Погода в Архызе сейчас">
+          <div class="wx-card__half">
+            <svg class="wx-card__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M26 40V16a6 6 0 0 1 12 0v24a9 9 0 1 1-12 0Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="32" cy="48" r="5.5" fill="#a9d94c" />
+              <path d="M32 30v14" stroke="#a9d94c" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M44 18h7M44 27h7M44 36h7" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="wx-card__body">
+              <p class="wx-card__value">
+                <span data-wx="temp">+18</span><span class="wx-card__unit">°C</span>
+              </p>
+              <p class="wx-card__label">Температура<br />воздуха</p>
+            </div>
+          </div>
+
+          <span class="wx-card__divider" aria-hidden="true"></span>
+
+          <div class="wx-card__half">
+            <svg class="wx-card__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="3.5" />
+              <circle cx="32" cy="32" r="12.5" stroke="currentColor" stroke-width="1.4" opacity="0.55" />
+              <path d="M32 32 41 23" stroke="#a9d94c" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="32" cy="32" r="2.6" fill="#a9d94c" />
+              <path d="M32 7v4M57 32h-4M32 57v-4M7 32h4" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="wx-card__body">
+              <p class="wx-card__value">
+                <span data-wx="pressure">758</span>
+              </p>
+              <p class="wx-card__sub">мм рт. ст.</p>
+              <p class="wx-card__label">Атмосферное<br />давление</p>
+            </div>
+          </div>
+
+          <svg class="wx-card__deco" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 80 62 42l30 20 40-30 44 34 34-18 48 34Z" fill="#8fbf5e" opacity="0.45" />
+            <path d="M240 80 300 46l34 22 30-16 46 30Z" fill="#8fbf5e" opacity="0.3" />
+            <g fill="#8fbf5e" opacity="0.6">
+              <path d="M24 46 14 66h20Z" /><path d="M24 60 11 80h26Z" />
+              <path d="M48 54 40 70h16Z" /><path d="M48 66 37 80h22Z" />
+              <path d="M446 46 436 66h20Z" /><path d="M446 60 433 80h26Z" />
+              <path d="M470 54 462 70h16Z" /><path d="M470 66 459 80h22Z" />
+            </g>
+          </svg>
+        </div>
+
+
       </div>
 
       <!-- Правая колонка: видео и схема -->
