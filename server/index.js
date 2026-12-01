@@ -92,6 +92,8 @@ app.use(
         'connect-src': ["'self'", 'https://api.open-meteo.com'],
         'img-src': ["'self'", 'data:', 'https:'],
         'style-src': ["'self'", 'https:', "'unsafe-inline'"],
+        // Gismeteo — встраиваемый прогноз погоды в блоке «Осень»
+        'frame-src': ["'self'", 'https://www.gismeteo.ru'],
       },
     },
   }),
