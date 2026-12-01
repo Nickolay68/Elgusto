@@ -663,39 +663,32 @@
         </div>
       </div>
 
-      <div class="container weather__forecast">
-        <div class="weather__frame reveal" data-source="gismeteo">
-          <iframe
-            class="weather__iframe"
-            src="https://www.gismeteo.ru/weather-arkhyz-10920/10-days/"
-            title="Погода в Архызе на 10 дней — Gismeteo"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allow="geolocation 'none'; microphone 'none'; camera 'none'; payment 'none'; display-capture 'none'; autoplay 'none'"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
-          ></iframe>
+      <div class="container autumn__videos">
+        <figure class="autumn__video">
+          <video
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/images/autumn/autumn-poster.webp"
+          >
+            <source src="assets/videos/autumn/autumn.mp4" type="video/mp4" />
+          </video>
+        </figure>
 
-          <noscript>
-            <p class="weather__noscript">
-              Для отображения прогноза нужен JavaScript. Откройте прогноз напрямую на сайте Gismeteo.
-            </p>
-          </noscript>
-
-          <div class="weather__fallback" hidden>
-            <p class="weather__fallback-title">Не удалось загрузить виджет?</p>
-            <p class="weather__fallback-text">
-              Откройте прогноз погоды в&nbsp;Архызе на&nbsp;10&nbsp;дней напрямую на&nbsp;сайте Gismeteo.
-            </p>
-            <a
-              class="btn btn--primary"
-              href="https://www.gismeteo.ru/weather-arkhyz-10920/10-days/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Открыть прогноз на Gismeteo →
-            </a>
-          </div>
-        </div>
+        <figure class="autumn__video">
+          <video
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/images/autumn/autumn1-poster.webp"
+          >
+            <source src="assets/videos/autumn/autumn1.mp4" type="video/mp4" />
+          </video>
+        </figure>
       </div>
     </section>
 
