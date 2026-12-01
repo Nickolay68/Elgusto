@@ -3175,11 +3175,12 @@ ul {
 /* Кнопка на Яндекс.Карты */
 
 .contacts__map-btn {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: 1.3rem;
+  margin: 1.3rem auto 0;
   padding: 0.85rem 1.6rem;
   font-size: 1rem;
   font-weight: 600;
