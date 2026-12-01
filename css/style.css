@@ -3139,6 +3139,9 @@ ul {
   margin-left: calc(50% - 50vw);
   padding: 75px 0 85px;
   box-sizing: border-box;
+  /* Единый зазор между колонками и внутри правой пары блоков:
+     видео стоит ровно посередине между схемой и погодой */
+  --contacts-gap: clamp(1.25rem, 3.2vw, 3rem);
   background: linear-gradient(
     180deg,
     #26392F 0%,
@@ -3183,7 +3186,7 @@ ul {
   display: grid;
   /* Золотое сечение: 1 : 1.618 */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-  gap: 5%;
+  gap: var(--contacts-gap);
   align-items: stretch;
   width: 100%;
 }
@@ -3477,12 +3480,14 @@ ul {
   }
 }
 
-/* Правая сторона — видео и карточка погоды */
+/* Правая сторона — видео и карточка погоды.
+   Тот же зазор, что и между колонками, чтобы видео
+   стояло ровно по центру между схемой и погодой */
 
 .contacts__route-media {
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: var(--contacts-gap);
 }
 
 /* Подписи */
