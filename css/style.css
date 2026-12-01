@@ -3172,6 +3172,31 @@ ul {
   font-size: 1.15rem;
 }
 
+/* Кнопка на Яндекс.Карты */
+
+.contacts__map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-wood-900);
+  background: var(--color-sunset-500);
+  border: 1px solid var(--color-sunset-500);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.contacts__map-btn:hover {
+  background: var(--color-sunset-400);
+  border-color: var(--color-sunset-400);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(232, 168, 92, 0.35);
+}
+
 /* ===== Погода: температура и давление ===== */
 
 .wx-card {
