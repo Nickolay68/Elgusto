@@ -119,10 +119,17 @@
   function getPhoneFromText() {
     if (!textarea) return '';
 
-    var match = findPhoneInText();
-    if (!match) return '';
+    var index = textarea.value.lastIndexOf('Мой');
+    if (index === -1) return '';
 
-    return '7' + match[1] + match[2] + match[3] + match[4];
+    var digits = textarea.value.slice(index + 3).replace(/\D/g, '');
+    if (digits.length < 11) return '';
+
+    var picked = pickPhoneDigits(digits);
+    if (picked.charAt(0) === '8') picked = '7' + picked.slice(1);
+    if (picked.charAt(0) !== '7') picked = '7' + picked.slice(0, 10);
+
+    return picked.length === 11 ? picked : '';
   }
 
   function buildBookingText(house, nights, guests, bath, pet, phoneDigits) {
@@ -222,8 +229,43 @@
   // чтобы гость сразу вписал свой номер поверх неё
   var PHONE_STUB = '+7 (ххх) ххх хх хх';
 
-  function findPhoneInText() {
-    return textarea.value.match(/(?:\+7[\s(]*|8[\s(]*)?(\d{3})[)\s-]*(\d{3})[\s-]*(\d{2})[\s-]*(\d{2})(?!\d)/);
+  // Из любой последовательности цифр выбираем корректные 11 цифр номера
+  function pickPhoneDigits(digits) {
+    if (!digits) return '';
+
+    if (digits.length <= 11) return digits;
+
+    // Ищем последнюю группу из 11 цифр, начинающуюся с 7 или 8
+    for (var i = digits.length - 11; i >= 0; i--) {
+      var chunk = digits.slice(i, i + 11);
+      if (chunk.charAt(0) === '7' || chunk.charAt(0) === '8') return chunk;
+    }
+
+    // Иначе оставляем последние 11 цифр
+    return digits.slice(-11);
+  }
+
+  // Заменяет хвост после слова «Мой» на нормализованный номер
+  function normalizePhoneInText() {
+    var marker = 'Мой';
+    var index = textarea.value.lastIndexOf(marker);
+    if (index === -1) return;
+
+    var head = textarea.value.slice(0, index + marker.length);
+    var tail = textarea.value.slice(index + marker.length);
+
+    // Трогаем хвост, только если в нём нет постороннего текста
+    if (/[^\d\s()+-]/.test(tail)) return;
+
+    var digits = tail.replace(/\D/g, '');
+    var next = digits.length === 0
+      ? ' ' + PHONE_STUB
+      : ' ' + formatPhone(pickPhoneDigits(digits));
+
+    if (textarea.value === head + next) return;
+
+    textarea.value = head + next;
+    textarea.setSelectionRange(textarea.value.length, textarea.value.length);
   }
 
   textarea.addEventListener('focus', function () {
@@ -238,18 +280,22 @@
     }, 0);
   });
 
+  // Ограничиваем количество цифр в номере
+  textarea.addEventListener('input', function () {
+    var index = textarea.value.lastIndexOf('Мой');
+    if (index === -1) return;
+
+    var tail = textarea.value.slice(index + 3);
+    if (/[^\d\s()+-]/.test(tail)) return;
+
+    if (tail.replace(/\D/g, '').length > 11) {
+      normalizePhoneInText();
+    }
+  });
+
   // Приводим вписанный номер к виду +7 (999) 999-99-99
   textarea.addEventListener('blur', function () {
-    var match = findPhoneInText();
-    if (!match) return;
-
-    var formatted = formatPhone('7' + match[1] + match[2] + match[3] + match[4]);
-    if (match[0] === formatted) return;
-
-    textarea.value =
-      textarea.value.slice(0, match.index) +
-      formatted +
-      textarea.value.slice(match.index + match[0].length);
+    normalizePhoneInText();
   });
 
   document.querySelectorAll('.calc__step').forEach(function (button) {
