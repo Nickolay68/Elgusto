@@ -1607,6 +1607,10 @@ ul {
   list-style: none;
 }
 
+.footer__list--contacts {
+  color: var(--color-cream-100);
+}
+
 .footer__list--plain {
   color: rgba(245, 241, 234, 0.6);
 }
