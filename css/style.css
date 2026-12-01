@@ -1047,6 +1047,16 @@ ul {
   color: var(--color-cream-100);
 }
 
+.season--autumn {
+  background: linear-gradient(
+    180deg,
+    #26392F 0%,
+    #344A3B 48%,
+    #293D32 100%
+  );
+  color: var(--color-cream-100);
+}
+
 .season__hero {
   position: relative;
   height: 80vh;
@@ -1566,6 +1576,10 @@ ul {
 
 
 /* ===== Блок «Осень»: прогноз Gismeteo ===== */
+
+.weather__forecast {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
 
 .weather__frame {
   position: relative;
@@ -2432,11 +2446,7 @@ ul {
 .calc__bg {
   position: absolute;
   inset: 0;
-  background-image: url("../assets/images/rooms/A-frame.webp");
-  background-size: cover;
-  background-position: center;
-  filter: blur(3px) brightness(0.45) saturate(0.9);
-  transform: scale(1.06);
+  background: linear-gradient(180deg, #16281c 0%, #1b2f22 100%);
 }
 
 .calc__bg::after {
