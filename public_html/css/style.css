@@ -3110,6 +3110,20 @@ ul {
 
 .contacts__info {
   gap: 2.5rem;
+  width: 100%;
+}
+
+/* Схема проезда живёт в левой колонке под маршрутом
+   и повторяет его ширину */
+
+.contacts__info .contacts__route-item {
+  align-self: stretch;
+  width: 100%;
+}
+
+.contacts__info .contacts__map-eyebrow,
+.contacts__info .contacts__route-caption {
+  text-align: left;
 }
 
 .contacts__item {
@@ -3166,7 +3180,6 @@ ul {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: clamp(0.6rem, 1.4vw, 1.1rem);
-  margin-top: 0.5rem;
   padding: clamp(1.1rem, 2vw, 1.7rem) clamp(0.9rem, 1.6vw, 1.4rem) clamp(1.9rem, 3vw, 2.6rem);
   overflow: hidden;
   background: linear-gradient(160deg, rgba(23, 46, 29, 0.94), rgba(33, 62, 40, 0.94));
@@ -3247,18 +3260,24 @@ ul {
   opacity: 0.5;
 }
 
-/* На широких экранах карточка добирает высоту левой колонки
-   и выравнивается по нижнему краю видео и схемы */
+/* На широких экранах карточка встаёт рядом с видео
+   и держит пропорцию золотого сечения */
 
 @media (min-width: 1101px) {
   .wx-card {
-    flex: 1 1 auto;
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 1 / 1.618;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr auto 1fr;
     justify-items: center;
     gap: clamp(0.7rem, 1.2vw, 1.1rem);
     padding: clamp(1.2rem, 1.8vw, 1.9rem) clamp(1rem, 1.6vw, 1.5rem);
     text-align: center;
+  }
+
+  .contacts__info {
+    justify-content: space-between;
   }
 
   .wx-card__half {
@@ -3308,8 +3327,7 @@ ul {
   }
 }
 
-/* Правая сторона — сохраняем размеры
-   видео и схемы из текущего варианта */
+/* Правая сторона — видео и карточка погоды */
 
 .contacts__route-media {
   width: 100%;
@@ -3322,10 +3340,6 @@ ul {
 .contacts__map-eyebrow {
   font-size: 1.1rem;
   color: #FFFFFF;
-}
-
-.contacts__route-item:last-child .contacts__map-eyebrow {
-  text-align: center;
 }
 
 .contacts__route-caption {
@@ -3341,8 +3355,19 @@ ul {
     gap: 3rem;
   }
 
+  .contacts__info,
   .contacts__route-media {
     max-width: 700px;
+  }
+
+  .contacts__route-media {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contacts__route-video {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .wx-card {

@@ -740,7 +740,7 @@
     <!-- Основное содержимое -->
     <div class="contacts__content">
 
-      <!-- Левая колонка: информация -->
+      <!-- Левая колонка: маршрут и схема проезда -->
       <div class="contacts__info">
 
         <!-- Как добраться -->
@@ -753,9 +753,59 @@
           </p>
 
           <p class="contacts__coordinates">
-            Координаты: 43.6654° N, 41.4537° E
+            Координаты: 43.5743° N, 41.3040° E
           </p>
         </div>
+
+        <!-- Схема проезда -->
+        <figure class="contacts__route-item">
+          <p class="contacts__map-eyebrow">Схема проезда</p>
+
+          <a
+            href="assets/images/contacts/route-map.webp"
+            data-lightbox="route"
+            class="contacts__route-link"
+          >
+            <img
+              class="contacts__route-map"
+              src="assets/images/contacts/route-map.webp"
+              alt="Схема проезда к ElGusto"
+              loading="lazy"
+              width="1200"
+              height="675"
+            />
+          </a>
+
+          <figcaption class="contacts__route-caption">
+            Стрелками отмечен маршрут от ул. Ленина
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <!-- Правая колонка: видео и погода -->
+      <div class="contacts__route-media">
+
+        <figure class="contacts__route-item">
+          <p class="contacts__map-eyebrow">Видео маршрута</p>
+
+          <video
+            class="contacts__route-video"
+            controls
+            preload="metadata"
+            playsinline
+            poster="assets/images/contacts/route-map.webp"
+          >
+            <source
+              src="assets/videos/contacts/route-to-elgusto.mp4"
+              type="video/mp4"
+            />
+          </video>
+
+          <figcaption class="contacts__route-caption">
+            Путь к ElGusto от главной дороги
+          </figcaption>
+        </figure>
 
         <!-- Погода в Архызе: температура и давление -->
         <div class="wx-card" id="wxCard" aria-label="Погода в Архызе сейчас">
@@ -804,56 +854,6 @@
             </g>
           </svg>
         </div>
-
-
-      </div>
-
-      <!-- Правая колонка: видео и схема -->
-      <div class="contacts__route-media">
-
-        <figure class="contacts__route-item">
-          <p class="contacts__map-eyebrow">Видео маршрута</p>
-
-          <video
-            class="contacts__route-video"
-            controls
-            preload="metadata"
-            playsinline
-            poster="assets/images/contacts/route-map.webp"
-          >
-            <source
-              src="assets/videos/contacts/route-to-elgusto.mp4"
-              type="video/mp4"
-            />
-          </video>
-
-          <figcaption class="contacts__route-caption">
-            Путь к ElGusto от главной дороги
-          </figcaption>
-        </figure>
-
-        <figure class="contacts__route-item">
-          <p class="contacts__map-eyebrow">Схема проезда</p>
-
-          <a
-            href="assets/images/contacts/route-map.webp"
-            data-lightbox="route"
-            class="contacts__route-link"
-          >
-            <img
-              class="contacts__route-map"
-              src="assets/images/contacts/route-map.webp"
-              alt="Схема проезда к ElGusto"
-              loading="lazy"
-              width="1200"
-              height="675"
-            />
-          </a>
-
-          <figcaption class="contacts__route-caption">
-            Стрелками отмечен маршрут от ул. Ленина
-          </figcaption>
-        </figure>
 
       </div>
 
