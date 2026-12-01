@@ -40,3 +40,7 @@ Thumbs.db
 # Original and optimized media - keep locally only
 MEDIA_ORIGINALS/
 MEDIA_OPTIMIZED/
+
+# Видео-оригиналы: остаются на диске, в репозиторий не попадают
+assets/videos/**/*-original.*
+public_html/assets/videos/**/*-original.*
