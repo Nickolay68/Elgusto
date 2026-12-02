@@ -518,7 +518,14 @@
   <div class="service-card__gallery">
     <div class="gallery-grid">
       <!-- Пример видео (замените названия файлов на английские, чтобы они работали!) -->
-      <video class="gallery-item" width="100%" controls muted>
+      <video
+        class="gallery-item"
+        width="100%"
+        controls
+        muted
+        controlslist="nofullscreen nodownload noremoteplayback"
+        disablepictureinpicture
+      >
         <source src="assets/videos/summer/kupanie.mp4" type="video/mp4">
         Ваш браузер не поддерживает видео.
       </video>
@@ -664,6 +671,8 @@
             playsinline
             preload="metadata"
             poster="assets/images/autumn/poster.webp"
+            controlslist="nofullscreen nodownload noremoteplayback"
+            disablepictureinpicture
           >
             <source src="assets/videos/autumn/Осень26.mp4" type="video/mp4" />
           </video>
@@ -686,6 +695,8 @@
             playsinline
             preload="metadata"
             poster="assets/images/autumn/autumn-poster.webp"
+            controlslist="nofullscreen nodownload noremoteplayback"
+            disablepictureinpicture
           >
             <source src="assets/videos/autumn/autumn.mp4" type="video/mp4" />
           </video>
@@ -699,6 +710,8 @@
             playsinline
             preload="metadata"
             poster="assets/images/autumn/autumn1-poster.webp"
+            controlslist="nofullscreen nodownload noremoteplayback"
+            disablepictureinpicture
           >
             <source src="assets/videos/autumn/autumn1.mp4" type="video/mp4" />
           </video>
@@ -864,9 +877,12 @@
           <video
             class="contacts__route-video"
             controls
+            muted
             preload="metadata"
             playsinline
             poster="assets/images/contacts/route-map.webp"
+            controlslist="nofullscreen nodownload noremoteplayback"
+            disablepictureinpicture
           >
             <source
               src="assets/videos/contacts/route-to-elgusto.mp4"

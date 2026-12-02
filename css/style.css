@@ -1242,6 +1242,8 @@ ul {
   box-shadow: var(--shadow-md);
 }
 
+/* Видео без звука и без полноэкранного режима (услуги, осень, как добраться) */
+
 .video-block--portrait video {
   aspect-ratio: 9 / 16;
   object-fit: cover;
@@ -1249,12 +1251,9 @@ ul {
   margin: 0 auto;
 }
 
-/* В видео секции «Лето» нет полноэкранного режима
-   и звука — прячем кнопку на весь экран в WebKit */
-
-.videos video::-webkit-media-controls-fullscreen-button,
-.videos video::-webkit-media-controls-volume-slider,
-.videos video::-webkit-media-controls-mute-button {
+video[controlslist~="nofullscreen"]::-webkit-media-controls-fullscreen-button,
+video[controlslist~="nofullscreen"]::-webkit-media-controls-volume-slider,
+video[controlslist~="nofullscreen"]::-webkit-media-controls-mute-button {
   display: none !important;
 }
 
